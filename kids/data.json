@@ -1,0 +1,869 @@
+{
+ "checked": "2026-11-29",
+ "places": [
+  {
+   "name": "Clinton Hill Library",
+   "area": "Clinton Hill",
+   "cost": "Free",
+   "ages": "Storytime 0-5, other kids' programs",
+   "when": "Storytime Thu 11am; check calendar for Kids Create and Toy Time",
+   "address": "380 Washington Ave",
+   "note": "Storytime is aimed at birth to 5, so 5-year-olds are at the top of the range.",
+   "link": "https://bklynlibrary.org/locations/clinton-hill",
+   "status": "ok",
+   "tags": [
+    "free",
+    "near",
+    "bk"
+   ],
+   "hours": null,
+   "event": {
+    "wd": 4,
+    "t": [
+     11,
+     11.5
+    ],
+    "label": "Storytime"
+   }
+  },
+  {
+   "name": "Greenlight Bookstore story time",
+   "area": "Fort Greene",
+   "cost": "Free",
+   "ages": "Young kids",
+   "when": "Saturday mornings (check Eventbrite for time)",
+   "address": "686 Fulton St",
+   "note": "Authors read new picture books, with an activity.",
+   "link": "https://www.eventbrite.com/cc/kids-events-2909819",
+   "status": "ok",
+   "tags": [
+    "free",
+    "near",
+    "bk"
+   ],
+   "hours": null,
+   "event": {
+    "wd": 6,
+    "label": "Story time",
+    "t": null
+   }
+  },
+  {
+   "name": "DeKalb Market Hall kids events",
+   "area": "Downtown Brooklyn",
+   "cost": "Free",
+   "ages": "2-10",
+   "when": "Sat and Sun 10am-12pm",
+   "address": "445 Albee Square W (City Point, lower level)",
+   "note": "Magic shows, balloons, face painting. Last listing found was Dec 2025, so check first.",
+   "link": "https://www.dekalbmarkethall.com/events-1",
+   "status": "call",
+   "tags": [
+    "free",
+    "near",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     10,
+     12
+    ],
+    "6": [
+     10,
+     12
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "DSK (Der Schwarze Kolner)",
+   "area": "Fort Greene",
+   "cost": "Pay as you go",
+   "ages": "Kids welcome (older listing)",
+   "when": "Weekdays from 4pm, weekends from 2pm (older listing)",
+   "address": "710 Fulton St",
+   "note": "Still open. An older listing says high chairs and kids out by 9pm.",
+   "link": "https://www.timeout.com/new-york-kids/bars/der-schwarze-koelner",
+   "status": "warn",
+   "tags": [
+    "beer",
+    "near",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     14,
+     21
+    ],
+    "1": [
+     16,
+     21
+    ],
+    "2": [
+     16,
+     21
+    ],
+    "3": [
+     16,
+     21
+    ],
+    "4": [
+     16,
+     21
+    ],
+    "5": [
+     16,
+     21
+    ],
+    "6": [
+     14,
+     21
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Brooklyn Children's Museum",
+   "area": "Crown Heights",
+   "cost": "$15/person; free Thu 2-5pm",
+   "ages": "6 months-10",
+   "when": "Wed-Sun 10am-5pm",
+   "address": "145 Brooklyn Ave",
+   "note": "Reserve the free Thursday tickets ahead. Cafe is limited, bring food.",
+   "link": "https://www.brooklynkids.org/visit/",
+   "status": "ok",
+   "tags": [
+    "free",
+    "museum",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     10,
+     17
+    ],
+    "3": [
+     10,
+     17
+    ],
+    "4": [
+     10,
+     17
+    ],
+    "5": [
+     10,
+     17
+    ],
+    "6": [
+     10,
+     17
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Brooklyn Botanic Garden",
+   "area": "Prospect Heights",
+   "cost": "Pay what you wish Tue-Fri, Dec-Feb; under 12 free",
+   "ages": "All ages",
+   "when": "Tue-Sun (check hours)",
+   "address": "990 Washington Ave",
+   "note": "Warm conservatory for cold days. Family drop-in days during Feb break.",
+   "link": "https://bbg.org/visit/hours",
+   "status": "ok",
+   "tags": [
+    "free",
+    "bk"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Brooklyn Museum First Saturdays",
+   "area": "Prospect Heights",
+   "cost": "Free, register ahead",
+   "ages": "All ages",
+   "when": "First Saturday of select months, evening",
+   "address": "200 Eastern Pkwy",
+   "note": "Runs in 2026 with art-making for all ages. Next date not posted yet.",
+   "link": "https://www.brooklynmuseum.org/visit/first_saturdays",
+   "status": "ok",
+   "tags": [
+    "free",
+    "museum",
+    "bk"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "BK Bridge Park Environmental Ed Center",
+   "area": "DUMBO",
+   "cost": "Free",
+   "ages": "All ages",
+   "when": "Thu-Fri 3-5pm, Sat-Sun 1-5pm",
+   "address": "99 Plymouth St",
+   "note": "Aquarium of East River critters, crafts, reading corner. Closed major holidays.",
+   "link": "https://brooklynbridgepark.org/?p=54776",
+   "status": "ok",
+   "tags": [
+    "free",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     13,
+     17
+    ],
+    "4": [
+     15,
+     17
+    ],
+    "5": [
+     15,
+     17
+    ],
+    "6": [
+     13,
+     17
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "NYC Parks rec centers",
+   "area": "Citywide; Shirley Chisholm is in East Flatbush",
+   "cost": "Free for kids; adults $100-150/yr",
+   "ages": "All ages",
+   "when": "Check each center's schedule",
+   "address": "Shirley Chisholm: in Nostrand Playground",
+   "note": "Gym, pool and programs. Shirley Chisholm opened Feb 2026 and is Brooklyn's largest. Ask if you need an adult membership to go in with your kid.",
+   "link": "https://php-cms.nycgovparks.org/programs/recreation-centers/membership",
+   "status": "ok",
+   "tags": [
+    "free",
+    "play",
+    "bk"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "JPlay! at the Senesh School",
+   "area": "Carroll Gardens",
+   "cost": "Register (price not confirmed)",
+   "ages": "Young kids",
+   "when": "Sun Dec 13 and Dec 20, 10am-12pm",
+   "address": "The Senesh School",
+   "note": "Play, snacks and coffee for families.",
+   "link": "https://events.humanitix.com/jplay-fall-season-2026",
+   "status": "ok",
+   "tags": [
+    "play",
+    "bk"
+   ],
+   "hours": null,
+   "event": {
+    "2026-12-13": [
+     10,
+     12
+    ],
+    "2026-12-20": [
+     10,
+     12
+    ]
+   }
+  },
+  {
+   "name": "PlayWell Brooklyn",
+   "area": "Gowanus",
+   "cost": "From about $32 (check)",
+   "ages": "0-11",
+   "when": "Open play Mon-Fri 9am-4pm, weekends 9am-12pm",
+   "address": "94 9th St, Suite 218",
+   "note": "Inclusive, calm space run by OTs. Weekdays are quieter.",
+   "link": "https://www.hisawyer.com/playwell-brooklyn/schedules/membership-plans",
+   "status": "ok",
+   "tags": [
+    "play",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     9,
+     12
+    ],
+    "1": [
+     9,
+     16
+    ],
+    "2": [
+     9,
+     16
+    ],
+    "3": [
+     9,
+     16
+    ],
+    "4": [
+     9,
+     16
+    ],
+    "5": [
+     9,
+     16
+    ],
+    "6": [
+     9,
+     12
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Ferox Ninja Playground",
+   "area": "DUMBO",
+   "cost": "About $32 weekday, $39 weekend (check)",
+   "ages": "2-12",
+   "when": "Open play; check site for hours",
+   "address": "65 Jay St",
+   "note": "Trampolines, ninja course, zipline.",
+   "link": "https://brooklynbridgeparents.com/?p=67721",
+   "status": "ok",
+   "tags": [
+    "play",
+    "bk"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Hapik Industry City",
+   "area": "Sunset Park",
+   "cost": "$9 climbing on select days (normally $34.90); toddler area $19.90",
+   "ages": "Toddlers and up",
+   "when": "Open daily",
+   "address": "926 3rd Ave, Building 6",
+   "note": "The $9 climbing is the first Wednesday of school months. 90-min sessions.",
+   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/hapik-brooklyn-climbing-gym-review",
+   "status": "ok",
+   "tags": [
+    "play",
+    "bk"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "The Ability Center NYC",
+   "area": "Marine Park",
+   "cost": "$15 per 90 min",
+   "ages": "Young kids",
+   "when": "Sun-Fri (usually closed Sat and Mon)",
+   "address": "3514 Avenue S",
+   "note": "No listing newer than April 2026. Call 718-336-3832.",
+   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
+   "status": "call",
+   "tags": [
+    "play",
+    "bk"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Threes Brewing",
+   "area": "Gowanus",
+   "cost": "Pay as you go",
+   "ages": "Kids until 7pm (per reviews)",
+   "when": "Daily 12pm-midnight",
+   "address": "333 Douglass St",
+   "note": "Backyard area. Kitchen 5-10pm.",
+   "link": "https://threesbrewing.com/pages/gowanus",
+   "status": "warn",
+   "tags": [
+    "beer",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     12,
+     19
+    ],
+    "1": [
+     12,
+     19
+    ],
+    "2": [
+     12,
+     19
+    ],
+    "3": [
+     12,
+     19
+    ],
+    "4": [
+     12,
+     19
+    ],
+    "5": [
+     12,
+     19
+    ],
+    "6": [
+     12,
+     19
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Other Half Brewing (Centre St)",
+   "area": "Carroll Gardens",
+   "cost": "Pay as you go",
+   "ages": "Kids welcome if supervised",
+   "when": "Mon-Thu 12-10pm, Fri 12pm-12am, Sat 10am-12am, Sun 11am-9pm",
+   "address": "Centre St, 2 blocks from Smith-9th St",
+   "note": "Working brewery, keep kids close.",
+   "link": "https://otherhalfbrewing.com/location/taproom",
+   "status": "ok",
+   "tags": [
+    "beer",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     11,
+     21
+    ],
+    "1": [
+     12,
+     22
+    ],
+    "2": [
+     12,
+     22
+    ],
+    "3": [
+     12,
+     22
+    ],
+    "4": [
+     12,
+     22
+    ],
+    "5": [
+     12,
+     24
+    ],
+    "6": [
+     10,
+     24
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Brooklyn Brewery Tasting Room",
+   "area": "Williamsburg",
+   "cost": "Pay as you go",
+   "ages": "Kids welcome with a parent",
+   "when": "Mon-Wed 4-9pm, Thu 4-10pm, Fri 2-11pm, Sat 12pm-12am, Sun 12-8pm",
+   "address": "79 N 11th St",
+   "note": "Tours are paused. Weekend afternoons are the kid-friendly window.",
+   "link": "https://brooklynbrewery.com/faq/",
+   "status": "ok",
+   "tags": [
+    "beer",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     12,
+     20
+    ],
+    "1": [
+     16,
+     21
+    ],
+    "2": [
+     16,
+     21
+    ],
+    "3": [
+     16,
+     21
+    ],
+    "4": [
+     16,
+     22
+    ],
+    "5": [
+     14,
+     23
+    ],
+    "6": [
+     12,
+     24
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "81st Street Studio at The Met",
+   "area": "Upper East Side, Manhattan",
+   "cost": "Free (no museum ticket needed)",
+   "ages": "3-11",
+   "when": "Mon, Tue, Thu-Sun 10am-5pm; last entry 4pm",
+   "address": "1000 5th Ave (81st St entrance)",
+   "note": "Book a same-day slot by QR code when you arrive. Closed Wednesdays.",
+   "link": "https://www.metmuseum.org/events/programs/families/81ss-faqs",
+   "status": "ok",
+   "tags": [
+    "free",
+    "play",
+    "museum",
+    "out"
+   ],
+   "hours": {
+    "0": [
+     10,
+     17
+    ],
+    "1": [
+     10,
+     17
+    ],
+    "2": [
+     10,
+     17
+    ],
+    "4": [
+     10,
+     17
+    ],
+    "5": [
+     10,
+     17
+    ],
+    "6": [
+     10,
+     17
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Children's Museum of Manhattan",
+   "area": "Upper West Side, Manhattan",
+   "cost": "$17 online, $18 at door; under 1 free",
+   "ages": "Up to about 10",
+   "when": "Tue-Sun 10am-5pm",
+   "address": "212 W 83rd St",
+   "note": "Timed-entry tickets.",
+   "link": "https://cmom.org/directions",
+   "status": "ok",
+   "tags": [
+    "museum",
+    "out"
+   ],
+   "hours": {
+    "0": [
+     10,
+     17
+    ],
+    "2": [
+     10,
+     17
+    ],
+    "3": [
+     10,
+     17
+    ],
+    "4": [
+     10,
+     17
+    ],
+    "5": [
+     10,
+     17
+    ],
+    "6": [
+     10,
+     17
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Chelsea Piers Toddler Gym",
+   "area": "Chelsea, Manhattan",
+   "cost": "$20 per session",
+   "ages": "6 months-4",
+   "when": "Check schedule",
+   "address": "Chelsea Piers Field House, 23rd St and Hudson River",
+   "note": "Too young for a 5-year-old; fits a toddler.",
+   "link": "https://www.chelseapiers.com/fh/drop-in/toddler-gym",
+   "status": "ok",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Kanga's Indoor Playcenter",
+   "area": "Long Island City, Queens",
+   "cost": "$19.99/child, 1 adult included",
+   "ages": "1-12",
+   "when": "Daily 10am-6pm",
+   "address": "32-15 37th Ave",
+   "note": "Big multi-level playground and ball pits. Socks required.",
+   "link": "https://kidpass.com/providers/3940/kangas-long-island-city",
+   "status": "ok",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": {
+    "0": [
+     10,
+     18
+    ],
+    "1": [
+     10,
+     18
+    ],
+    "2": [
+     10,
+     18
+    ],
+    "3": [
+     10,
+     18
+    ],
+    "4": [
+     10,
+     18
+    ],
+    "5": [
+     10,
+     18
+    ],
+    "6": [
+     10,
+     18
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Kids Fun House",
+   "area": "Ridgewood, Queens",
+   "cost": "$17 weekdays, $22 weekends",
+   "ages": "Toddler area to 12",
+   "when": "Tue-Sat 10am-8pm, Sun 1-8pm (check)",
+   "address": "6273 Fresh Pond Rd",
+   "note": "No outside food; cafe on site.",
+   "link": "https://kidsfunhouse.squarespace.com/about-us",
+   "status": "ok",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": {
+    "0": [
+     13,
+     20
+    ],
+    "2": [
+     10,
+     20
+    ],
+    "3": [
+     10,
+     20
+    ],
+    "4": [
+     10,
+     20
+    ],
+    "5": [
+     10,
+     20
+    ],
+    "6": [
+     10,
+     20
+    ]
+   },
+   "event": null
+  },
+  {
+   "name": "Bounce 'N Play",
+   "area": "Astoria, Queens",
+   "cost": "$17 weekdays, $20 weekends",
+   "ages": "1-13",
+   "when": "Varies; reserve at 718-777-7529",
+   "address": "20-21 Steinway St",
+   "note": "Open play is rarely on weekends. Extra sessions on school holidays.",
+   "link": "https://mommypoppins.com/newyorkcitykids/trampoline-parks-inflatable-bounce-nyc-kids",
+   "status": "call",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Kidz Fun Palace",
+   "area": "Corona, Queens",
+   "cost": "$15/child, 1 adult included",
+   "ages": "1-12",
+   "when": "Open daily (check)",
+   "address": "35-38 Junction Blvd",
+   "note": "All-day play on one ticket.",
+   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
+   "status": "call",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Kids 'N Shape (Queens)",
+   "area": "Howard Beach, Queens",
+   "cost": "$15 per 2 hours; reserve",
+   "ages": "18 months-12",
+   "when": "Daily per online calendar",
+   "address": "162-26 Cross Bay Blvd",
+   "note": "Bounce house, foam pit, obstacle course. 718-848-2052.",
+   "link": "https://kidpass.com/providers/878/kids-n-shape-queens",
+   "status": "ok",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Kids 'N Shape (Staten Island)",
+   "area": "Tottenville, Staten Island",
+   "cost": "$15 per 2 hours; reserve",
+   "ages": "18 months-10",
+   "when": "Daily per online calendar",
+   "address": "153 Main St",
+   "note": "Same owner as the Queens location.",
+   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
+   "status": "call",
+   "tags": [
+    "play",
+    "out"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Bronx Children's Museum",
+   "area": "South Bronx",
+   "cost": "$8 kids, $14 adults; under 1 free",
+   "ages": "Infant to 4th grade",
+   "when": "Days vary by source; book timed entry online",
+   "address": "725 Exterior St",
+   "note": "Big water table. Cool Culture card gets free entry.",
+   "link": "https://www.bronxchildrensmuseum.org/discounts",
+   "status": "ok",
+   "tags": [
+    "museum",
+    "out"
+   ],
+   "hours": null,
+   "event": null
+  },
+  {
+   "name": "Staten Island Children's Museum",
+   "area": "Snug Harbor, Staten Island",
+   "cost": "$10; under 1 free",
+   "ages": "Young kids",
+   "when": "Wed-Sun 10am-5pm",
+   "address": "1000 Richmond Terrace",
+   "note": "Bank of America Museums on Us free days apply.",
+   "link": "https://sichildrensmuseum.org/an-unordinary-january-at-the-staten-island-childrens-museum/",
+   "status": "ok",
+   "tags": [
+    "museum",
+    "out"
+   ],
+   "hours": {
+    "0": [
+     10,
+     17
+    ],
+    "3": [
+     10,
+     17
+    ],
+    "4": [
+     10,
+     17
+    ],
+    "5": [
+     10,
+     17
+    ],
+    "6": [
+     10,
+     17
+    ]
+   },
+   "event": null
+  }
+ ],
+ "removed": [
+  {
+   "name": "Berg'n (Crown Heights)",
+   "why": "Permanently closed."
+  },
+  {
+   "name": "Gotham Market at the Ashland",
+   "why": "Listed as out of business."
+  },
+  {
+   "name": "Comic Arts Brooklyn at Pratt",
+   "why": "No longer held at Pratt. The new Brooklyn Expo of Comics already ran Nov 14-15, 2026."
+  },
+  {
+   "name": "Sundays@Senesh",
+   "why": "Older program, replaced by JPlay! (above)."
+  },
+  {
+   "name": "PSU Clubhouse (Bed-Stuy)",
+   "why": "Couldn't find a current listing."
+  },
+  {
+   "name": "Giocare (South Slope)",
+   "why": "Not re-checked; ages 0-5 only."
+  },
+  {
+   "name": "Private Picassos story time",
+   "why": "Not re-checked for this season."
+  },
+  {
+   "name": "Habana Outpost (Fort Greene)",
+   "why": "Seasonal, usually closed in winter."
+  },
+  {
+   "name": "Grimm Tavern (Prospect Heights)",
+   "why": "Open, but no kids policy I could confirm."
+  },
+  {
+   "name": "Pratt ARC gym",
+   "why": "Members only. The Sunday soccer and art from the parent chat isn't listed publicly."
+  }
+ ]
+}
