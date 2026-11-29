@@ -17,7 +17,7 @@
 <style>
 /* VOICE everyday, quick to scan on a phone with a kid in tow
    IDEA a pocket field guide card: one card per place, the answer first
-   PICTURE the list itself, with big filter chips on a red winter band
+   PICTURE the list itself, with big filter chips on a red band
    COLOUR white ground, ink, mitten red leads, sky blue supports, green/amber/orange status
    TYPE Nunito 900 titles + Nunito text
    LAYOUT phone: title band, sticky chips + search, single column of cards; wide: two card columns */
@@ -83,8 +83,8 @@ footer a{color:var(--blue)}
 </head>
 <body>
 <header class="top">
-<h1>Kid-friendly winter spots</h1>
-<p>Cheap and free places for young kids, Brooklyn first. <span id="checked"></span></p>
+<h1>Kid-friendly spots</h1>
+<p>Cheap and free places for young kids, Brooklyn first. <span id="season"></span> <span id="checked"></span></p>
 </header>
 <div class="bar">
 <div class="chips" id="chips" role="group" aria-label="Filter"></div>
@@ -168,7 +168,11 @@ drawDays();
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("kws-filter",cur)}catch(e){}drawChips();draw()});
 q.addEventListener("input",draw);
 drawChips();
+const SEASONS=["winter","winter","winter","spring","spring","summer","summer","summer","fall","fall","winter","winter"];
+const seasonNow=()=>SEASONS[+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"numeric"}).format(new Date())-1];
 function load(d){
+const sn=seasonNow();document.getElementById("season").textContent="Now: "+sn[0].toUpperCase()+sn.slice(1)+" picks.";
+d.places=d.places.filter(p=>!p.seasons||!p.seasons.length||p.seasons.includes(sn));
 P=d.places.map(p=>({n:p.name,a:p.area,c:p.cost,g:p.ages,w:p.when,ad:p.address,t:p.note,u:p.link,s:p.status,f:p.tags}));
 H={};EV={};d.places.forEach(p=>{if(p.hours)H[p.name]=p.hours;if(p.event)EV[p.name]=p.event});
 G=d.removed.map(r=>[r.name,r.why]);
