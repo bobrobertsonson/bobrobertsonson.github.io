@@ -207,6 +207,9 @@ drawDays();
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("kws-filter",cur)}catch(e){}drawChips();draw()});
 q.addEventListener("input",draw);
 drawChips();
+const vList=document.getElementById("vList"),vMap=document.getElementById("vMap");
+function setView(v){document.body.classList.toggle("mapview",v==="map");vList.setAttribute("aria-pressed",v!=="map");vMap.setAttribute("aria-pressed",v==="map");try{localStorage.setItem("kws-view",v)}catch(e){}drawMap()}
+vList.addEventListener("click",()=>setView("list"));vMap.addEventListener("click",()=>{fitted=false;setView("map")});
 const SEASONS=["winter","winter","winter","spring","spring","summer","summer","summer","fall","fall","winter","winter"];
 const seasonNow=()=>SEASONS[+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"numeric"}).format(new Date())-1];
 function load(d){
