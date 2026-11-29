@@ -85,7 +85,7 @@ footer a{color:var(--blue)}
 .view{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
 .view button{min-height:44px;padding:0 14px;border:0;background:var(--chip);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
 .view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#map{height:calc(100svh - 210px);min-height:360px;border-radius:16px;border:1px solid var(--line);display:none;z-index:0}
+#map{height:calc(100svh - 230px);min-height:340px;max-height:640px;border-radius:16px;border:1px solid var(--line);display:none;z-index:0}
 body.mapview #map{display:block}
 body.mapview #list,body.mapview #unk{display:none}
 .leaflet-popup-content{font:15px/1.4 Nunito,sans-serif;margin:12px 14px}
@@ -142,7 +142,9 @@ const maps=typeof p.la==="number"?`https://www.google.com/maps/search/?api=1&que
 const m=L.circleMarker([p.la,p.lo],{radius:9,color:"#fff",weight:2,fillColor:COL[p.s]||"#888",fillOpacity:1});
 m.bindPopup(`<b>${esc(p.n)}</b><div>${esc(p.a)}</div><div class="pp-line">${esc(dl)}</div><div class="pp-cost">${esc(p.c)}</div><div>Ages ${esc(p.g)}</div><div class="pp-acts"><a href="${esc(p.u)}" target="_blank" rel="noopener">Details</a><a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a></div>`);
 m.addTo(layer);pts.push([p.la,p.lo])});
-if(pts.length&&!fitted){map.fitBounds(pts,{padding:[30,30],maxZoom:14});fitted=true}
+const bk=shown.filter(p=>typeof p.la==="number"&&p.f.includes("bk")).map(p=>[p.la,p.lo]);
+const fit=cur==="out"||bk.length<2?pts:bk;
+if(fit.length&&!fitted){map.fitBounds(fit,{padding:[24,24],maxZoom:14});fitted=true}
 setTimeout(()=>map.invalidateSize(),50)}
 const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const fmt=x=>{if(x===24)return"midnight";const h=Math.floor(x),m=Math.round((x-h)*60),ap=h>=12?"pm":"am",hh=h%12||12;return hh+(m?":"+String(m).padStart(2,"0"):"")+ap};
@@ -204,7 +206,7 @@ unk.innerHTML=u.length?`<h2 class="sub">Hours not confirmed</h2><p class="subnot
 count.textContent=r.length+(r.length===1?" place":" places");shown=r.concat(u);drawMap()}
 daysEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;day=b.dataset.k;try{localStorage.setItem("kws-day",day)}catch(e){}drawDays();draw()});
 drawDays();
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("kws-filter",cur)}catch(e){}drawChips();draw()});
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;fitted=false;try{localStorage.setItem("kws-filter",cur)}catch(e){}drawChips();draw()});
 q.addEventListener("input",draw);
 drawChips();
 const vList=document.getElementById("vList"),vMap=document.getElementById("vMap");
