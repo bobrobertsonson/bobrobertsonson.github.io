@@ -138,7 +138,7 @@ map.on("locationfound",e=>{L.circleMarker(e.latlng,{radius:8,color:"#fff",weight
 document.querySelector(".mapwrap").appendChild(b)}
 layer.clearLayers();const pts=[];
 shown.filter(p=>typeof p.la==="number").forEach(p=>{const x=today(p),dl=dayLine(p).replace(/<[^>]+>/g,"");
-const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ad+", "+p.a.split(";")[0]+", NY");
+const maps=typeof p.la==="number"?`https://www.google.com/maps/search/?api=1&query=${p.la},${p.lo}`:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n+", "+p.ad.replace(/\s*\(.*?\)/,"")+", "+p.a.split(";")[0]+", NY");
 const m=L.circleMarker([p.la,p.lo],{radius:9,color:"#fff",weight:2,fillColor:COL[p.s]||"#888",fillOpacity:1});
 m.bindPopup(`<b>${esc(p.n)}</b><div>${esc(p.a)}</div><div class="pp-line">${esc(dl)}</div><div class="pp-cost">${esc(p.c)}</div><div>Ages ${esc(p.g)}</div><div class="pp-acts"><a href="${esc(p.u)}" target="_blank" rel="noopener">Details</a><a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a></div>`);
 m.addTo(layer);pts.push([p.la,p.lo])});
@@ -180,7 +180,7 @@ let cur="all";
 try{const k=localStorage.getItem("kws-filter");if(k&&F.some(x=>x[0]===k))cur=k}catch(e){}
 const chips=document.getElementById("chips"),list=document.getElementById("list"),q=document.getElementById("q"),count=document.getElementById("count");
 function drawChips(){chips.innerHTML=F.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join("")}
-function card(p){const st=S[p.s];const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ad+", "+p.a.split(";")[0]+", NY");
+function card(p){const st=S[p.s];const maps=typeof p.la==="number"?`https://www.google.com/maps/search/?api=1&query=${p.la},${p.lo}`:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n+", "+p.ad.replace(/\s*\(.*?\)/,"")+", "+p.a.split(";")[0]+", NY");
 return `<article class="card"><div class="head"><div><h2>${esc(p.n)}</h2><div class="area">${esc(p.a)}</div></div><span class="pill ${st[1]}">${st[0]}</span></div>
 ${dayLine(p)}
 <div class="cost">${esc(p.c)}</div>
