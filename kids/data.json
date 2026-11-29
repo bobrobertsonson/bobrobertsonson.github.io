@@ -24,7 +24,9 @@
      11.5
     ],
     "label": "Storytime"
-   }
+   },
+   "lat": 40.68738,
+   "lng": -73.96605
   },
   {
    "name": "Greenlight Bookstore story time",
@@ -46,7 +48,9 @@
     "wd": 6,
     "label": "Story time",
     "t": null
-   }
+   },
+   "lat": 40.68624,
+   "lng": -73.97463
   },
   {
    "name": "DeKalb Market Hall kids events",
@@ -73,7 +77,9 @@
      12
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.69129,
+   "lng": -73.98294
   },
   {
    "name": "DSK (Der Schwarze Kolner)",
@@ -120,7 +126,9 @@
      21
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.68577,
+   "lng": -73.97357
   },
   {
    "name": "Brooklyn Children's Museum",
@@ -159,7 +167,9 @@
      17
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.6744,
+   "lng": -73.94405
   },
   {
    "name": "Brooklyn Botanic Garden",
@@ -176,7 +186,9 @@
     "bk"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.66941,
+   "lng": -73.9629
   },
   {
    "name": "Brooklyn Museum First Saturdays",
@@ -194,7 +206,9 @@
     "bk"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.67095,
+   "lng": -73.96329
   },
   {
    "name": "BK Bridge Park Environmental Ed Center",
@@ -228,7 +242,9 @@
      17
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.70408,
+   "lng": -73.9893
   },
   {
    "name": "NYC Parks rec centers",
@@ -246,7 +262,9 @@
     "bk"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.63783,
+   "lng": -73.94671
   },
   {
    "name": "JPlay! at the Senesh School",
@@ -254,7 +272,7 @@
    "cost": "Register (price not confirmed)",
    "ages": "Young kids",
    "when": "Sun Dec 13 and Dec 20, 10am-12pm",
-   "address": "The Senesh School",
+   "address": "The Senesh School, 342 Smith St",
    "note": "Play, snacks and coffee for families.",
    "link": "https://events.humanitix.com/jplay-fall-season-2026",
    "status": "ok",
@@ -272,7 +290,9 @@
      10,
      12
     ]
-   }
+   },
+   "lat": 40.67963,
+   "lng": -73.99559
   },
   {
    "name": "PlayWell Brooklyn",
@@ -318,7 +338,9 @@
      12
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.67303,
+   "lng": -73.9946
   },
   {
    "name": "Ferox Ninja Playground",
@@ -335,7 +357,9 @@
     "bk"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.70284,
+   "lng": -73.98636
   },
   {
    "name": "Hapik Industry City",
@@ -352,7 +376,9 @@
     "bk"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.65653,
+   "lng": -74.00582
   },
   {
    "name": "The Ability Center NYC",
@@ -369,7 +395,9 @@
     "bk"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.60936,
+   "lng": -73.9315
   },
   {
    "name": "Threes Brewing",
@@ -415,7 +443,9 @@
      19
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.67972,
+   "lng": -73.98216
   },
   {
    "name": "Other Half Brewing (Centre St)",
@@ -461,7 +491,9 @@
      24
     ]
    },
-   "event": null
+   "event": null,
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Brooklyn Brewery Tasting Room",
@@ -507,7 +539,9 @@
      24
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.72162,
+   "lng": -73.95761
   },
   {
    "name": "81st Street Studio at The Met",
@@ -551,7 +585,9 @@
      17
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.77944,
+   "lng": -73.96338
   },
   {
    "name": "Children's Museum of Manhattan",
@@ -593,7 +629,9 @@
      17
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.78588,
+   "lng": -73.97726
   },
   {
    "name": "Chelsea Piers Toddler Gym",
@@ -610,7 +648,9 @@
     "out"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.7467,
+   "lng": -74.00998
   },
   {
    "name": "Kanga's Indoor Playcenter",
@@ -656,7 +696,9 @@
      18
     ]
    },
-   "event": null
+   "event": null,
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Kids Fun House",
@@ -698,7 +740,9 @@
      20
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.71197,
+   "lng": -73.89994
   },
   {
    "name": "Bounce 'N Play",
@@ -715,7 +759,9 @@
     "out"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.7758,
+   "lng": -73.90202
   },
   {
    "name": "Kidz Fun Palace",
@@ -732,7 +778,9 @@
     "out"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.75218,
+   "lng": -73.87153
   },
   {
    "name": "Kids 'N Shape (Queens)",
@@ -749,7 +797,9 @@
     "out"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.65345,
+   "lng": -73.83875
   },
   {
    "name": "Kids 'N Shape (Staten Island)",
@@ -766,7 +816,9 @@
     "out"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.51125,
+   "lng": -74.24855
   },
   {
    "name": "Bronx Children's Museum",
@@ -783,7 +835,9 @@
     "out"
    ],
    "hours": null,
-   "event": null
+   "event": null,
+   "lat": 40.82269,
+   "lng": -73.93176
   },
   {
    "name": "Staten Island Children's Museum",
@@ -821,7 +875,9 @@
      17
     ]
    },
-   "event": null
+   "event": null,
+   "lat": 40.64188,
+   "lng": -74.10194
   }
  ],
  "removed": [

@@ -1,5 +1,5 @@
 // App shell is cached so it opens offline. data.json is fetched fresh first, with the cached copy as fallback.
-const CACHE = 'kids-v1';
+const CACHE = 'kids-v2';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "data.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-32.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

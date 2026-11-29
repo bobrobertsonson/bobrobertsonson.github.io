@@ -80,6 +80,25 @@ footer a{color:var(--blue)}
 .sub{font-weight:900;font-size:17px;margin:22px 0 4px}
 .subnote{font-size:14px;color:var(--soft);margin:0 0 10px}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.view{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.view button{min-height:44px;padding:0 14px;border:0;background:var(--chip);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#map{height:calc(100svh - 210px);min-height:360px;border-radius:16px;border:1px solid var(--line);display:none;z-index:0}
+body.mapview #map{display:block}
+body.mapview #list,body.mapview #unk{display:none}
+.leaflet-popup-content{font:15px/1.4 Nunito,sans-serif;margin:12px 14px}
+.leaflet-popup-content b{font-size:16px;font-weight:900}
+.pp-line{margin-top:4px;font-weight:800}
+.pp-cost{color:#d93a2b;font-weight:800;margin-top:2px}
+.pp-acts{margin-top:8px;display:flex;gap:12px}
+.pp-acts a{font-weight:800}
+.locate{position:absolute;right:10px;bottom:22px;z-index:500;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:#fff;color:#15171a;font:800 15px Nunito,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.mapwrap{position:relative}
+.maphint{font-size:14px;color:var(--soft);margin:6px 2px 0;display:none}
+body.mapview .maphint{display:block}
+</style>
 </head>
 <body>
 <header class="top">
@@ -89,9 +108,11 @@ footer a{color:var(--blue)}
 <div class="bar">
 <div class="chips" id="chips" role="group" aria-label="Filter"></div>
 <div class="chips days" id="days" role="group" aria-label="Day"></div>
-<div class="row"><input id="q" type="search" placeholder="Search name or neighborhood" aria-label="Search"><span class="count" id="count"></span></div>
+<div class="row"><input id="q" type="search" placeholder="Search name or neighborhood" aria-label="Search"><span class="count" id="count"></span><div class="view" role="group" aria-label="View"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div></div>
 </div>
 <main>
+<div class="mapwrap"><div id="map" aria-label="Map of places"></div></div>
+<p class="maphint">Places with no map pin are listed in the List view.</p>
 <div class="list" id="list"></div>
 <div id="unk"></div>
 <details>
@@ -100,11 +121,29 @@ footer a{color:var(--blue)}
 </details>
 </main>
 <footer>"Open now" uses New York time and regular weekly hours, so it doesn't know about holiday closures. For Threes and DSK, closing time is when kids have to leave. Hours change around the holidays, so tap through to the source before you go. The list is re-checked weekly.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 
 {
 const S={ok:["Confirmed open","s-ok"],warn:["Open, ask about kids","s-warn"],call:["Call first","s-call"]};
-let P=[],G=[],H={},EV={};
+let P=[],G=[],H={},EV={},shown=[],map=null,layer=null,fitted=false;
+const COL={ok:"#2fa152",warn:"#e0a800",call:"#e8782a"};
+function drawMap(){if(!document.body.classList.contains("mapview")||!window.L)return;
+if(!map){map=L.map("map",{zoomControl:true}).setView([40.69,-73.97],12);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+layer=L.layerGroup().addTo(map);
+const b=document.createElement("button");b.className="locate";b.type="button";b.textContent="Near me";
+b.addEventListener("click",()=>{map.locate({setView:true,maxZoom:14})});
+map.on("locationfound",e=>{L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#1f5fd1",fillOpacity:1}).addTo(map)});
+document.querySelector(".mapwrap").appendChild(b)}
+layer.clearLayers();const pts=[];
+shown.filter(p=>typeof p.la==="number").forEach(p=>{const x=today(p),dl=dayLine(p).replace(/<[^>]+>/g,"");
+const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ad+", "+p.a.split(";")[0]+", NY");
+const m=L.circleMarker([p.la,p.lo],{radius:9,color:"#fff",weight:2,fillColor:COL[p.s]||"#888",fillOpacity:1});
+m.bindPopup(`<b>${esc(p.n)}</b><div>${esc(p.a)}</div><div class="pp-line">${esc(dl)}</div><div class="pp-cost">${esc(p.c)}</div><div>Ages ${esc(p.g)}</div><div class="pp-acts"><a href="${esc(p.u)}" target="_blank" rel="noopener">Details</a><a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a></div>`);
+m.addTo(layer);pts.push([p.la,p.lo])});
+if(pts.length&&!fitted){map.fitBounds(pts,{padding:[30,30],maxZoom:14});fitted=true}
+setTimeout(()=>map.invalidateSize(),50)}
 const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const fmt=x=>{if(x===24)return"midnight";const h=Math.floor(x),m=Math.round((x-h)*60),ap=h>=12?"pm":"am",hh=h%12||12;return hh+(m?":"+String(m).padStart(2,"0"):"")+ap};
 function nowNY(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -162,7 +201,7 @@ const d=selDay();let r=base,u=[];
 if(d!==null){r=base.filter(p=>hoursOn(p,d).txt);u=base.filter(p=>!hoursOn(p,d).known)}
 list.innerHTML=r.length?r.map(card).join(""):`<p class="empty">Nothing with confirmed hours matches. Try another day or filter.</p>`;
 unk.innerHTML=u.length?`<h2 class="sub">Hours not confirmed</h2><p class="subnote">These may be open on ${esc(FULLD[d])}, but I couldn't confirm their weekly hours. Check before going.</p><div class="list">${u.map(card).join("")}</div>`:"";
-count.textContent=r.length+(r.length===1?" place":" places")}
+count.textContent=r.length+(r.length===1?" place":" places");shown=r.concat(u);drawMap()}
 daysEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;day=b.dataset.k;try{localStorage.setItem("kws-day",day)}catch(e){}drawDays();draw()});
 drawDays();
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("kws-filter",cur)}catch(e){}drawChips();draw()});
@@ -173,12 +212,12 @@ const seasonNow=()=>SEASONS[+new Intl.DateTimeFormat("en-US",{timeZone:"America/
 function load(d){
 const sn=seasonNow();document.getElementById("season").textContent="Now: "+sn[0].toUpperCase()+sn.slice(1)+" picks.";
 d.places=d.places.filter(p=>!p.seasons||!p.seasons.length||p.seasons.includes(sn));
-P=d.places.map(p=>({n:p.name,a:p.area,c:p.cost,g:p.ages,w:p.when,ad:p.address,t:p.note,u:p.link,s:p.status,f:p.tags}));
+P=d.places.map(p=>({la:p.lat,lo:p.lng,n:p.name,a:p.area,c:p.cost,g:p.ages,w:p.when,ad:p.address,t:p.note,u:p.link,s:p.status,f:p.tags}));
 H={};EV={};d.places.forEach(p=>{if(p.hours)H[p.name]=p.hours;if(p.event)EV[p.name]=p.event});
 G=d.removed.map(r=>[r.name,r.why]);
 document.getElementById("gone").innerHTML=G.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join("");
 const dt=new Date(d.checked+"T12:00:00");document.getElementById("checked").textContent="Checked "+dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-draw()}
+draw();try{if(localStorage.getItem("kws-view")==="map")setView("map")}catch(e){}}
 list.innerHTML=`<p class="empty">Loading places...</p>`;
 fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{list.innerHTML=`<p class="empty">Couldn't load the list. Check your connection and reopen.</p>`});
 const tick=setInterval(()=>{if(P.length)draw()},60000);
