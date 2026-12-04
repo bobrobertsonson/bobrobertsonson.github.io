@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-12-03",
  "places": [
   {
    "name": "Clinton Hill Library",
@@ -33,22 +33,18 @@
    "area": "Fort Greene",
    "cost": "Free",
    "ages": "Young kids",
-   "when": "Saturday mornings (check Eventbrite for time)",
+   "when": "Saturday mornings in past years; none on the calendar now",
    "address": "686 Fulton St",
-   "note": "Authors read new picture books, with an activity.",
-   "link": "https://www.eventbrite.com/cc/kids-events-2909819",
-   "status": "ok",
+   "note": "Authors read new picture books, with an activity. No story times on the store calendar for Dec 2026. Unconfirmed since 2026-12-03.",
+   "link": "https://www.greenlightbookstore.com/events/calendar",
+   "status": "call",
    "tags": [
     "free",
     "near",
     "bk"
    ],
    "hours": null,
-   "event": {
-    "wd": 6,
-    "label": "Story time",
-    "t": null
-   },
+   "event": null,
    "lat": 40.68624,
    "lng": -73.97463
   },
@@ -57,11 +53,11 @@
    "area": "Downtown Brooklyn",
    "cost": "Free",
    "ages": "2-10",
-   "when": "Sat and Sun 10am-12pm",
+   "when": "Sat and Sun 11am-2pm",
    "address": "445 Albee Square W (City Point, lower level)",
-   "note": "Magic shows, balloons, face painting. Last listing found was Dec 2025, so check first.",
-   "link": "https://www.dekalbmarkethall.com/events-1",
-   "status": "call",
+   "note": "Magic shows, balloons, face painting, downstairs at City Point. No dated listings, so glance at the page first.",
+   "link": "https://www.dekalbmarkethall.com/just-of-kids/",
+   "status": "ok",
    "tags": [
     "free",
     "near",
@@ -69,12 +65,12 @@
    ],
    "hours": {
     "0": [
-     10,
-     12
+     11,
+     14
     ],
     "6": [
-     10,
-     12
+     11,
+     14
     ]
    },
    "event": null,
@@ -86,10 +82,10 @@
    "area": "Fort Greene",
    "cost": "Pay as you go",
    "ages": "Kids welcome (older listing)",
-   "when": "Weekdays from 4pm, weekends from 2pm (older listing)",
+   "when": "Mon-Fri from 3pm, Sat-Sun from noon; kids out by 9pm (older listing)",
    "address": "710 Fulton St",
-   "note": "Still open. An older listing says high chairs and kids out by 9pm.",
-   "link": "https://www.timeout.com/new-york-kids/bars/der-schwarze-koelner",
+   "note": "Still open (Time Out, Apr 2026). Kids policy only from older listings: high chairs, kids out by 9pm.",
+   "link": "https://www.timeout.com/newyork/bars/best-beer-gardens-and-beer-halls-in-new-york-city",
    "status": "warn",
    "tags": [
     "beer",
@@ -98,31 +94,31 @@
    ],
    "hours": {
     "0": [
-     14,
+     12,
      21
     ],
     "1": [
-     16,
+     15,
      21
     ],
     "2": [
-     16,
+     15,
      21
     ],
     "3": [
-     16,
+     15,
      21
     ],
     "4": [
-     16,
+     15,
      21
     ],
     "5": [
-     16,
+     15,
      21
     ],
     "6": [
-     14,
+     12,
      21
     ]
    },
@@ -137,7 +133,7 @@
    "ages": "6 months-10",
    "when": "Wed-Sun 10am-5pm",
    "address": "145 Brooklyn Ave",
-   "note": "Reserve the free Thursday tickets ahead. Cafe is limited, bring food.",
+   "note": "Reserve the free Thursday tickets ahead. Closes 3pm Dec 10, Dec 24 and Dec 31; closed Dec 25 and Jan 1. Cafe is limited, bring food.",
    "link": "https://www.brooklynkids.org/visit/",
    "status": "ok",
    "tags": [
@@ -174,18 +170,43 @@
   {
    "name": "Brooklyn Botanic Garden",
    "area": "Prospect Heights",
-   "cost": "Pay what you wish Tue-Fri, Dec-Feb; under 12 free",
+   "cost": "Pay what you wish daily through Jan 15, then Tue-Fri through Feb; under 12 free",
    "ages": "All ages",
-   "when": "Tue-Sun (check hours)",
+   "when": "Tue-Sun 10am-3:30pm (winter, through Jan 15)",
    "address": "990 Washington Ave",
-   "note": "Warm conservatory for cold days. Family drop-in days during Feb break.",
+   "note": "Warm conservatory for cold days. Last entry 3pm. Closed Dec 25 and Jan 1. Family drop-in days during Feb break.",
    "link": "https://bbg.org/visit/hours",
    "status": "ok",
    "tags": [
     "free",
     "bk"
    ],
-   "hours": null,
+   "hours": {
+    "0": [
+     10,
+     15.5
+    ],
+    "2": [
+     10,
+     15.5
+    ],
+    "3": [
+     10,
+     15.5
+    ],
+    "4": [
+     10,
+     15.5
+    ],
+    "5": [
+     10,
+     15.5
+    ],
+    "6": [
+     10,
+     15.5
+    ]
+   },
    "event": null,
    "lat": 40.66941,
    "lng": -73.9629
@@ -195,9 +216,9 @@
    "area": "Prospect Heights",
    "cost": "Free, register ahead",
    "ages": "All ages",
-   "when": "First Saturday of select months, evening",
+   "when": "First Saturday of select months, from 5pm",
    "address": "200 Eastern Pkwy",
-   "note": "Runs in 2026 with art-making for all ages. Next date not posted yet.",
+   "note": "Ran Feb-Aug 2026 with art-making for all ages. Next date not posted yet.",
    "link": "https://www.brooklynmuseum.org/visit/first_saturdays",
    "status": "ok",
    "tags": [
@@ -249,7 +270,7 @@
   {
    "name": "NYC Parks rec centers",
    "area": "Citywide; Shirley Chisholm is in East Flatbush",
-   "cost": "Free for kids; adults $100-150/yr",
+   "cost": "Free under 25; adults $100-150/yr",
    "ages": "All ages",
    "when": "Check each center's schedule",
    "address": "Shirley Chisholm: 3002 Foster Ave (Nostrand Playground)",
@@ -270,11 +291,11 @@
    "name": "JPlay! at the Senesh School",
    "area": "Carroll Gardens",
    "cost": "Register (price not confirmed)",
-   "ages": "Young kids",
+   "ages": "0-5",
    "when": "Sun Dec 13 and Dec 20, 10am-12pm",
    "address": "The Senesh School, 342 Smith St",
-   "note": "Play, snacks and coffee for families.",
-   "link": "https://events.humanitix.com/jplay-fall-season-2026",
+   "note": "Play, snacks and coffee for families. Dec 13 is Sensory Light Play, Dec 20 is Little Chefs. No 2027 dates yet.",
+   "link": "https://www.hannahsenesh.org/event/jplay",
    "status": "ok",
    "tags": [
     "play",
@@ -297,12 +318,12 @@
   {
    "name": "PlayWell Brooklyn",
    "area": "Gowanus",
-   "cost": "From about $32 (check)",
+   "cost": "$35/hr drop-in; 10% off siblings",
    "ages": "0-11",
    "when": "Open play Mon-Fri 9am-4pm, weekends 9am-12pm",
    "address": "94 9th St, Suite 218",
-   "note": "Inclusive, calm space run by OTs. Weekdays are quieter.",
-   "link": "https://www.hisawyer.com/playwell-brooklyn/schedules/membership-plans",
+   "note": "Inclusive, calm space run by OTs. Weekdays are quieter. Weekend 9-10am is for kids up to 3.",
+   "link": "https://www.playwellbrooklyn.com/open-play",
    "status": "ok",
    "tags": [
     "play",
@@ -345,18 +366,47 @@
   {
    "name": "Ferox Ninja Playground",
    "area": "DUMBO",
-   "cost": "About $32 weekday, $39 weekend (check)",
+   "cost": "$20 weekdays, $25 weekends and school days off",
    "ages": "2-12",
-   "when": "Open play; check site for hours",
+   "when": "Mon-Fri 2-8pm, Sat-Sun 10am-8pm",
    "address": "65 Jay St",
-   "note": "Trampolines, ninja course, zipline.",
-   "link": "https://brooklynbridgeparents.com/?p=67721",
+   "note": "Trampolines, ninja course, zipline. Book open-play sessions online.",
+   "link": "https://feroxathletics.com/playground/",
    "status": "ok",
    "tags": [
     "play",
     "bk"
    ],
-   "hours": null,
+   "hours": {
+    "1": [
+     14,
+     20
+    ],
+    "2": [
+     14,
+     20
+    ],
+    "3": [
+     14,
+     20
+    ],
+    "4": [
+     14,
+     20
+    ],
+    "5": [
+     14,
+     20
+    ],
+    "0": [
+     10,
+     20
+    ],
+    "6": [
+     10,
+     20
+    ]
+   },
    "event": null,
    "lat": 40.70284,
    "lng": -73.98636
@@ -366,7 +416,7 @@
    "area": "Sunset Park",
    "cost": "$9 climbing on select days (normally $34.90); toddler area $19.90",
    "ages": "Toddlers and up",
-   "when": "Open daily",
+   "when": "Mon-Thu 12-8pm, Fri 12-9pm, Sat 9:30am-9pm, Sun 9:30am-8pm",
    "address": "926 3rd Ave, Building 6",
    "note": "The $9 climbing is the first Wednesday of school months. 90-min sessions.",
    "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/hapik-brooklyn-climbing-gym-review",
@@ -375,7 +425,36 @@
     "play",
     "bk"
    ],
-   "hours": null,
+   "hours": {
+    "1": [
+     12,
+     20
+    ],
+    "2": [
+     12,
+     20
+    ],
+    "3": [
+     12,
+     20
+    ],
+    "4": [
+     12,
+     20
+    ],
+    "5": [
+     12,
+     21
+    ],
+    "6": [
+     9.5,
+     21
+    ],
+    "0": [
+     9.5,
+     20
+    ]
+   },
    "event": null,
    "lat": 40.65653,
    "lng": -74.00582
@@ -387,7 +466,7 @@
    "ages": "Young kids",
    "when": "Sun-Fri (usually closed Sat and Mon)",
    "address": "3514 Avenue S",
-   "note": "No listing newer than April 2026. Call 718-336-3832.",
+   "note": "No listing newer than April 2026. Call 718-336-3832. Unconfirmed since 2026-12-03.",
    "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
    "status": "call",
    "tags": [
@@ -403,44 +482,44 @@
    "name": "Threes Brewing",
    "area": "Gowanus",
    "cost": "Pay as you go",
-   "ages": "Kids until 7pm (per reviews)",
-   "when": "Daily 12pm-midnight",
+   "ages": "Under 16 with an adult; 21+ after 8pm Fri-Sat",
+   "when": "Mon-Sat 12pm-12am, Sun 12-11pm",
    "address": "333 Douglass St",
-   "note": "Backyard area. Kitchen 5-10pm.",
+   "note": "Backyard area. Kitchen Mon-Wed 5-10pm, Thu 5-11pm, Fri 4-10pm, Sat 12-11pm, Sun 12-10pm.",
    "link": "https://threesbrewing.com/pages/gowanus",
-   "status": "warn",
+   "status": "ok",
    "tags": [
     "beer",
     "bk"
    ],
    "hours": {
-    "0": [
-     12,
-     19
-    ],
     "1": [
      12,
-     19
+     24
     ],
     "2": [
      12,
-     19
+     24
     ],
     "3": [
      12,
-     19
+     24
     ],
     "4": [
      12,
-     19
+     24
     ],
     "5": [
      12,
-     19
+     20
+    ],
+    "0": [
+     12,
+     23
     ],
     "6": [
      12,
-     19
+     20
     ]
    },
    "event": null,
@@ -453,9 +532,9 @@
    "cost": "Pay as you go",
    "ages": "Kids welcome if supervised",
    "when": "Mon-Thu 12-10pm, Fri 12pm-12am, Sat 10am-12am, Sun 11am-9pm",
-   "address": "Centre St, 2 blocks from Smith-9th St",
+   "address": "195 Centre St",
    "note": "Working brewery, keep kids close.",
-   "link": "https://otherhalfbrewing.com/location/taproom",
+   "link": "https://otherhalfbrewing.com/location/centre-street",
    "status": "ok",
    "tags": [
     "beer",
@@ -496,61 +575,13 @@
    "lng": null
   },
   {
-   "name": "Brooklyn Brewery Tasting Room",
-   "area": "Williamsburg",
-   "cost": "Pay as you go",
-   "ages": "Kids welcome with a parent",
-   "when": "Mon-Wed 4-9pm, Thu 4-10pm, Fri 2-11pm, Sat 12pm-12am, Sun 12-8pm",
-   "address": "79 N 11th St",
-   "note": "Tours are paused. Weekend afternoons are the kid-friendly window.",
-   "link": "https://brooklynbrewery.com/faq/",
-   "status": "ok",
-   "tags": [
-    "beer",
-    "bk"
-   ],
-   "hours": {
-    "0": [
-     12,
-     20
-    ],
-    "1": [
-     16,
-     21
-    ],
-    "2": [
-     16,
-     21
-    ],
-    "3": [
-     16,
-     21
-    ],
-    "4": [
-     16,
-     22
-    ],
-    "5": [
-     14,
-     23
-    ],
-    "6": [
-     12,
-     24
-    ]
-   },
-   "event": null,
-   "lat": 40.72162,
-   "lng": -73.95761
-  },
-  {
    "name": "81st Street Studio at The Met",
    "area": "Upper East Side, Manhattan",
    "cost": "Free (no museum ticket needed)",
    "ages": "3-11",
    "when": "Mon, Tue, Thu-Sun 10am-5pm; last entry 4pm",
    "address": "1000 5th Ave (81st St entrance)",
-   "note": "Book a same-day slot by QR code when you arrive. Closed Wednesdays.",
+   "note": "Book a same-day slot by QR code when you arrive. Closed Wednesdays, Dec 25 and Jan 1.",
    "link": "https://www.metmuseum.org/events/programs/families/81ss-faqs",
    "status": "ok",
    "tags": [
@@ -637,11 +668,11 @@
    "name": "Chelsea Piers Toddler Gym",
    "area": "Chelsea, Manhattan",
    "cost": "$20 per session",
-   "ages": "6 months-4",
+   "ages": "0-5",
    "when": "Check schedule",
    "address": "Chelsea Piers Field House, 23rd St and Hudson River",
-   "note": "Too young for a 5-year-old; fits a toddler.",
-   "link": "https://www.chelseapiers.com/fh/drop-in/toddler-gym",
+   "note": "90-minute sessions. Ages 0-5, so a 5-year-old is at the top of the range.",
+   "link": "https://www.chelseapiers.com/all-chelsea/drop-ins",
    "status": "ok",
    "tags": [
     "play",
@@ -653,93 +684,20 @@
    "lng": -74.00998
   },
   {
-   "name": "Kanga's Indoor Playcenter",
-   "area": "Long Island City, Queens",
-   "cost": "$19.99/child, 1 adult included",
-   "ages": "1-12",
-   "when": "Daily 10am-6pm",
-   "address": "32-15 37th Ave",
-   "note": "Big multi-level playground and ball pits. Socks required.",
-   "link": "https://kidpass.com/providers/3940/kangas-long-island-city",
-   "status": "ok",
-   "tags": [
-    "play",
-    "out"
-   ],
-   "hours": {
-    "0": [
-     10,
-     18
-    ],
-    "1": [
-     10,
-     18
-    ],
-    "2": [
-     10,
-     18
-    ],
-    "3": [
-     10,
-     18
-    ],
-    "4": [
-     10,
-     18
-    ],
-    "5": [
-     10,
-     18
-    ],
-    "6": [
-     10,
-     18
-    ]
-   },
-   "event": null,
-   "lat": null,
-   "lng": null
-  },
-  {
    "name": "Kids Fun House",
    "area": "Ridgewood, Queens",
    "cost": "$17 weekdays, $22 weekends",
    "ages": "Toddler area to 12",
-   "when": "Tue-Sat 10am-8pm, Sun 1-8pm (check)",
+   "when": "Tue-Sun; session times change weekly, see the online list",
    "address": "6273 Fresh Pond Rd",
-   "note": "No outside food; cafe on site.",
-   "link": "https://kidsfunhouse.squarespace.com/about-us",
+   "note": "Two adults free per child. No outside food; cafe on site.",
+   "link": "https://www.kidsfunhouse.com/open-play-list",
    "status": "ok",
    "tags": [
     "play",
     "out"
    ],
-   "hours": {
-    "0": [
-     13,
-     20
-    ],
-    "2": [
-     10,
-     20
-    ],
-    "3": [
-     10,
-     20
-    ],
-    "4": [
-     10,
-     20
-    ],
-    "5": [
-     10,
-     20
-    ],
-    "6": [
-     10,
-     20
-    ]
-   },
+   "hours": null,
    "event": null,
    "lat": 40.71197,
    "lng": -73.89994
@@ -749,16 +707,37 @@
    "area": "Astoria, Queens",
    "cost": "$17 weekdays, $20 weekends",
    "ages": "1-13",
-   "when": "Varies; reserve at 718-777-7529",
+   "when": "Mon 10am-7pm, Tue-Fri 2:15-7pm; weekends rare",
    "address": "20-21 Steinway St",
-   "note": "Open play is rarely on weekends. Extra sessions on school holidays.",
-   "link": "https://mommypoppins.com/newyorkcitykids/trampoline-parks-inflatable-bounce-nyc-kids",
-   "status": "call",
+   "note": "Weekend sessions are posted the Thursday before. Extra adults $10-15.",
+   "link": "https://bouncenplayny.com/calendar-3/",
+   "status": "ok",
    "tags": [
     "play",
     "out"
    ],
-   "hours": null,
+   "hours": {
+    "1": [
+     10,
+     19
+    ],
+    "2": [
+     14.25,
+     19
+    ],
+    "3": [
+     14.25,
+     19
+    ],
+    "4": [
+     14.25,
+     19
+    ],
+    "5": [
+     14.25,
+     19
+    ]
+   },
    "event": null,
    "lat": 40.7758,
    "lng": -73.90202
@@ -768,16 +747,45 @@
    "area": "Corona, Queens",
    "cost": "$15/child, 1 adult included",
    "ages": "1-12",
-   "when": "Open daily (check)",
+   "when": "Daily, to 8pm Mon-Thu and 9pm Fri-Sun (opens 10 or 11am, site conflicts)",
    "address": "35-38 Junction Blvd",
-   "note": "All-day play on one ticket.",
-   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
-   "status": "call",
+   "note": "All-day play on one ticket. Extra adults $10. 718-255-1074.",
+   "link": "https://kidzfunpalace.com/hours-prices/",
+   "status": "ok",
    "tags": [
     "play",
     "out"
    ],
-   "hours": null,
+   "hours": {
+    "1": [
+     11,
+     20
+    ],
+    "2": [
+     11,
+     20
+    ],
+    "3": [
+     11,
+     20
+    ],
+    "4": [
+     11,
+     20
+    ],
+    "0": [
+     11,
+     21
+    ],
+    "5": [
+     11,
+     21
+    ],
+    "6": [
+     11,
+     21
+    ]
+   },
    "event": null,
    "lat": 40.75218,
    "lng": -73.87153
@@ -785,12 +793,12 @@
   {
    "name": "Kids 'N Shape (Queens)",
    "area": "Howard Beach, Queens",
-   "cost": "$15 per 2 hours; reserve",
+   "cost": "$18 per 2 hours; reserve",
    "ages": "18 months-12",
    "when": "Daily per online calendar",
    "address": "162-26 Cross Bay Blvd",
    "note": "Bounce house, foam pit, obstacle course. 718-848-2052.",
-   "link": "https://kidpass.com/providers/878/kids-n-shape-queens",
+   "link": "https://www.kidsnshape.com/fitness-play-open-sessions/",
    "status": "ok",
    "tags": [
     "play",
@@ -808,8 +816,8 @@
    "ages": "18 months-10",
    "when": "Daily per online calendar",
    "address": "153 Main St",
-   "note": "Same owner as the Queens location.",
-   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
+   "note": "Same owner as the Queens location. 718-227-8300. Unconfirmed since 2026-12-03.",
+   "link": "https://www.kidsnshape.com/about/",
    "status": "call",
    "tags": [
     "play",
@@ -825,16 +833,37 @@
    "area": "South Bronx",
    "cost": "$8 kids, $14 adults; under 1 free",
    "ages": "Infant to 4th grade",
-   "when": "Days vary by source; book timed entry online",
+   "when": "Tue-Fri 10am-1pm; Sat 10am-1pm and 2-5pm; last Sun of month",
    "address": "725 Exterior St",
-   "note": "Big water table. Cool Culture card gets free entry.",
-   "link": "https://www.bronxchildrensmuseum.org/discounts",
+   "note": "Big water table. Sat closes 1-2pm. Reservations recommended. Cool Culture card gets free entry.",
+   "link": "https://www.bxcm.org/dayshours",
    "status": "ok",
    "tags": [
     "museum",
     "out"
    ],
-   "hours": null,
+   "hours": {
+    "2": [
+     10,
+     13
+    ],
+    "3": [
+     10,
+     13
+    ],
+    "4": [
+     10,
+     13
+    ],
+    "5": [
+     10,
+     13
+    ],
+    "6": [
+     10,
+     17
+    ]
+   },
    "event": null,
    "lat": 40.82269,
    "lng": -73.93176
@@ -846,8 +875,8 @@
    "ages": "Young kids",
    "when": "Wed-Sun 10am-5pm",
    "address": "1000 Richmond Terrace",
-   "note": "Bank of America Museums on Us free days apply.",
-   "link": "https://sichildrensmuseum.org/an-unordinary-january-at-the-staten-island-childrens-museum/",
+   "note": "Opens at 2pm on Sat Dec 12. Bank of America Museums on Us free days apply.",
+   "link": "https://www.sichildrensmuseum.org/visit/",
    "status": "ok",
    "tags": [
     "museum",
@@ -878,9 +907,136 @@
    "event": null,
    "lat": 40.64188,
    "lng": -74.10194
+  },
+  {
+   "name": "New York Transit Museum",
+   "area": "Downtown Brooklyn",
+   "cost": "$10 kids 2-17, $15 adults",
+   "ages": "All ages",
+   "when": "Wed-Sun 10am-4pm",
+   "address": "99 Schermerhorn St",
+   "note": "Climb aboard vintage subway cars in an old station. Closed Dec 25 and Jan 1.",
+   "link": "https://www.nytransitmuseum.org/visit",
+   "status": "ok",
+   "tags": [
+    "museum",
+    "near",
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     10,
+     16
+    ],
+    "3": [
+     10,
+     16
+    ],
+    "4": [
+     10,
+     16
+    ],
+    "5": [
+     10,
+     16
+    ],
+    "6": [
+     10,
+     16
+    ]
+   },
+   "event": null,
+   "lat": 40.6905,
+   "lng": -73.99
+  },
+  {
+   "name": "LeFrak Center ice skating",
+   "area": "Prospect Park",
+   "cost": "$5 Mondays, $10 Tue-Fri day, $15 evenings and weekends; skates $10",
+   "ages": "All ages",
+   "when": "Daily public skate 12-4:45pm, plus Fri and Sat evenings",
+   "address": "171 East Dr, Prospect Park (Lakeside)",
+   "note": "Covered rink. Someone 14+ has to buy admission and rentals. Holiday prices Dec 24-Jan 1. Cash is cheaper than card.",
+   "link": "https://lakeside.prospectpark.org/?p=376",
+   "status": "ok",
+   "tags": [
+    "bk"
+   ],
+   "hours": {
+    "0": [
+     12,
+     16.75
+    ],
+    "1": [
+     12,
+     16.75
+    ],
+    "2": [
+     12,
+     16.75
+    ],
+    "3": [
+     12,
+     16.75
+    ],
+    "4": [
+     12,
+     16.75
+    ],
+    "5": [
+     12,
+     16.75
+    ],
+    "6": [
+     12,
+     16.75
+    ]
+   },
+   "event": null,
+   "seasons": [
+    "winter"
+   ],
+   "lat": 40.6595,
+   "lng": -73.9632
+  },
+  {
+   "name": "Fort Greene Park Tree Lighting",
+   "area": "Fort Greene",
+   "cost": "Free",
+   "ages": "All ages",
+   "when": "Sat Dec 5, 4-5pm (rain date Sun Dec 6)",
+   "address": "Myrtle Ave and St. Edwards St entrance",
+   "note": "12th annual lighting in the park.",
+   "link": "https://www.fortgreenepark.org/calendar/annual-tree-lighting-2026",
+   "status": "ok",
+   "tags": [
+    "free",
+    "near",
+    "bk"
+   ],
+   "hours": null,
+   "event": {
+    "2026-12-05": [
+     16,
+     17
+    ]
+   },
+   "seasons": [
+    "winter"
+   ],
+   "lat": 40.693,
+   "lng": -73.9772
   }
  ],
  "removed": [
+  {
+   "name": "Brooklyn Brewery Tasting Room",
+   "why": "Williamsburg tasting room closed Aug 2026; the new 1 Wythe Ave flagship hasn't opened yet."
+  },
+  {
+   "name": "Kanga's Indoor Playcenter",
+   "why": "Listed as closed; the chain's site no longer shows the LIC location."
+  },
   {
    "name": "Berg'n (Crown Heights)",
    "why": "Permanently closed."
