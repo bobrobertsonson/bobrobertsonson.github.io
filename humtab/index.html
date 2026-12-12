@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HumTab</title>
+<meta name="claude:search" content="HumTab turns a hummed or sung riff into notes. Load a voice memo or record with the mic, set the tempo and grid, and it detects the pitches, snaps them to a rhythm grid and shows a piano roll. Export a MIDI file or copy the riff as text. Dark, compact, like a small DAW utility. Also called hum to MIDI.">
+<style>
+:root{--bg:#0e0f12;--card:#17181d;--line:#2a2c34;--tx:#e8e8ea;--dim:#8d909b;--ac:#e5484d;--ok:#4cc38a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,sans-serif;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom))}
+h1{font-size:20px;margin:4px 0 2px}p.s{color:var(--dim);margin:0 0 12px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--dim);gap:3px;min-width:0}
+input,select,button,textarea{font:inherit;color:var(--tx);background:#22242b;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+input[type=number]{width:76px}select{max-width:100%}
+button{cursor:pointer}button:hover{border-color:#555}button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.on{background:#2f3a52;border-color:#5b7bd8}button:disabled{opacity:.4;cursor:default}
+#roll{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#101116;max-height:380px}
+canvas{display:block}
+#msg{font-size:13px;color:var(--dim);min-height:18px;margin:6px 0 0}#msg.err{color:#ff8a8a}
+textarea{width:100%;min-height:130px;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre}
+.meter{height:8px;background:#22242b;border-radius:4px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;width:0;background:var(--ok)}
+.hint{font-size:12px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>HumTab</h1>
+<p class="s">Hum or sing a riff. It finds the notes, snaps them to a grid, and gives you MIDI or text to build on. Page v2.</p>
+
+<div class="card">
+ <div class="row">
+  <label>BPM<input id="bpm" type="number" value="160" min="40" max="300"></label>
+  <label>Bars<input id="bars" type="number" value="4" min="1" max="16"></label>
+  <label>Grid<select id="grid"><option value="4">16th notes</option><option value="2">8th notes</option></select></label>
+  <label>Sound for riff<select id="inst"><option value="45">Guitar (drop A)</option><option value="33">Bass</option><option value="57">Synth bass</option><option value="69">Synth lead</option><option value="">Keep as sung</option></select></label>
+  <label>Snap to scale<select id="scale"><option value="">Off</option><option value="0,2,3,5,7,8,10">A minor</option><option value="0,1,3,5,7,8,10">A phrygian</option><option value="0,2,3,5,7,8,11">A harmonic minor</option><option value="0,1,4,5,7,8,10">A phrygian dominant</option><option value="0,3,5,6,7,10">A blues</option><option value="0,1,3,5,6,7,8,10">A locrian-ish (b5)</option></select></label>
+ </div>
+ <div class="row" style="margin-top:10px">
+  <button id="rec" class="p">● Record</button>
+  <button id="stopRec" disabled>■ Stop</button>
+  <label style="color:var(--tx)">Or load a voice memo / audio file<input id="file" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf" style="padding:6px"></label>
+  <label class="hint" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="cin" checked style="min-height:0;width:auto"> 1 bar count-in</label>
+  <label class="hint" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="align" checked style="min-height:0;width:auto"> First note = bar 1 beat 1</label>
+ </div>
+ <div class="meter"><i id="lvl"></i></div>
+ <div id="msg">Record needs a mic, which this page can only use when opened outside Claude (a saved copy or a web page). In Claude, record a voice memo on your phone and load it here.</div>
+</div>
+
+<div class="card">
+ <div class="row" style="margin-bottom:8px">
+  <button id="play">▶ Play riff</button>
+  <button id="playOrig" disabled>▶ Original</button>
+  <button id="stopAll">■</button>
+  <span class="hint" style="flex:1;min-width:120px" id="info"></span>
+ </div>
+ <div id="roll"><canvas id="cv" height="260"></canvas></div>
+ <div class="row" style="margin-top:8px">
+  <button id="del">Delete note</button>
+  <button id="up">+1</button><button id="dn">−1</button>
+  <button id="o_up">+Oct</button><button id="o_dn">−Oct</button>
+  <button id="allUp">All +Oct</button><button id="allDn">All −Oct</button>
+  <button id="legato" class="">Legato fill</button>
+ </div>
+ <div class="hint" style="margin-top:6px">Tap a note to select it. Tap empty space to add a note at that step (hold the selection tools for pitch).</div>
+</div>
+
+<div class="card">
+ <div class="row">
+  <button id="mid" class="p">Save MIDI</button>
+  <button id="copyTxt">Copy riff text</button>
+  <button id="copyJson">Copy JSON</button>
+ </div>
+ <p class="hint" style="margin:8px 0 4px">Riff text, one bar per line. Paste it to Claude to get drums, bass and a Guitar Pro file.</p>
+ <textarea id="txt" readonly spellcheck="false"></textarea>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const nn=m=>NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1);
+let st={notes:[],audio:null,sr:44100,t0:0,sel:-1,raw:[]}; // notes: {m,s,l} start step, length steps
+let ac=null,playing=[],legatoOn=false;
+const msg=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'err':''};
+const bpm=()=>Math.max(40,Math.min(300,+$('bpm').value||120));
+const per=()=>+$('grid').value;          // steps per beat
+const stepSec=()=>60/bpm()/per();
+const nBars=()=>Math.max(1,+$('bars').value||4);
+const stepsPerBar=()=>4*per();
+const totalSteps=()=>nBars()*stepsPerBar();
+function ctx(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();return ac}
+
+// ---------------- pitch tracking (YIN) ----------------
+function track(x,sr){
+ let fs=sr;
+ if(sr>=40000){const n=x.length>>1,y=new Float32Array(n);for(let i=0;i<n;i++)y[i]=(x[2*i]+x[2*i+1])/2;x=y;fs=sr/2}
+ const W=Math.round(fs*0.024),hop=Math.round(fs*0.0116),maxLag=Math.floor(fs/70),minLag=Math.floor(fs/900);
+ const fr=[],d=new Float32Array(maxLag+2),cm=new Float32Array(maxLag+2);
+ for(let p=0;p+W+maxLag+2<x.length;p+=hop){
+  let e=0;for(let j=0;j<W;j++)e+=x[p+j]*x[p+j];const rms=Math.sqrt(e/W);
+  let m=NaN;
+  if(rms>0.004){
+   for(let t=1;t<=maxLag;t++){let s=0;for(let j=0;j<W;j++){const df=x[p+j]-x[p+j+t];s+=df*df}d[t]=s}
+   let run=0;cm[0]=1;for(let t=1;t<=maxLag;t++){run+=d[t];cm[t]=run>0?d[t]*t/run:1}
+   let tau=-1;for(let t=minLag;t<maxLag;t++){if(cm[t]<0.16){while(t+1<maxLag&&cm[t+1]<cm[t])t++;tau=t;break}}
+   if(tau>0){const a=cm[tau-1],b=cm[tau],c=cm[tau+1],den=a-2*b+c;const tf=tau+(Math.abs(den)>1e-9?(a-c)/(2*den):0);m=69+12*Math.log2((fs/tf)/440)}
+  }
+  fr.push({t:p/fs,rms,m});
+ }
+ return{fr,hop:hop/fs,dur:x.length/fs};
+}
+function segment(tr){
+ const fr=tr.fr,hop=tr.hop;if(!fr.length)return[];
+ const sorted=fr.map(f=>f.rms).sort((a,b)=>a-b),pk=sorted[Math.floor(sorted.length*0.95)]||0.1,gate=Math.max(0.006,pk*0.1);
+ const v=fr.map(f=>(f.rms>gate&&!isNaN(f.m))?f.m:NaN);
+ // median filter 5
+ const mf=v.map((_,i)=>{const w=[];for(let k=-2;k<=2;k++){const q=v[i+k];if(q!==undefined&&!isNaN(q))w.push(q)}if(w.length<3||isNaN(v[i]))return NaN;w.sort((a,b)=>a-b);return w[w.length>>1]});
+ const notes=[];let cur=null,gap=0;
+ const close=()=>{if(cur&&cur.n>=4){notes.push({m:cur.sum/cur.n,a:cur.s*hop,b:(cur.e+1)*hop})}cur=null};
+ for(let i=0;i<mf.length;i++){
+  const m=mf[i];
+  if(isNaN(m)){gap++;if(gap>=2)close();continue}
+  gap=0;
+  let onset=false;
+  if(cur&&cur.n>=5){const prev=Math.min(fr[i-1].rms,fr[i-2].rms,fr[i-3].rms);onset=fr[i].rms>prev*1.7&&fr[i].rms>gate*2}
+  if(cur&&Math.abs(m-cur.sum/cur.n)<0.7&&!onset){cur.sum+=m;cur.n++;cur.e=i}
+  else{close();cur={s:i,e:i,sum:m,n:1}}
+ }
+ close();
+ return notes;
+}
+// ---------------- quantize ----------------
+function build(){
+ if(!st.raw.length){st.notes=[];draw();return}
+ const ss=stepSec(),sc=$('scale').value?$('scale').value.split(',').map(Number):null,target=$('inst').value;
+ let raw=st.raw.map(n=>({...n}));
+ let off=st.t0;
+ if($('align').checked)off=raw[0].a;
+ let notes=raw.map(n=>({m:Math.round(n.m),s:Math.round((n.a-off)/ss),e:Math.round((n.b-off)/ss)}));
+ notes=notes.filter(n=>n.s>=0&&n.s<totalSteps());
+ notes.sort((a,b)=>a.s-b.s);
+ for(let i=0;i<notes.length;i++){const n=notes[i];if(n.e<=n.s)n.e=n.s+1;if(notes[i+1]&&n.e>notes[i+1].s)n.e=Math.max(n.s+1,notes[i+1].s)}
+ // drop notes that collapsed onto the same start
+ notes=notes.filter((n,i)=>!(notes[i+1]&&notes[i+1].s===n.s));
+ notes.forEach(n=>{n.l=Math.min(n.e,totalSteps())-n.s});
+ if(sc&&true){notes.forEach(n=>{const pc=((n.m-9)%12+12)%12;let best=pc,bd=99;for(const s of sc){for(const o of [-12,0,12]){const dd=Math.abs(s+o-pc);if(dd<bd){bd=dd;best=s+o}}}n.m+=best-pc})}
+ if(target!==''&&notes.length){const med=notes.map(n=>n.m).sort((a,b)=>a-b)[notes.length>>1],sh=Math.round((+target-med)/12)*12;notes.forEach(n=>n.m+=sh)}
+ st.notes=notes.map(n=>({m:n.m,s:n.s,l:n.l}));st.sel=-1;draw();
+}
+// ---------------- roll ----------------
+const cv=$('cv'),g=cv.getContext('2d');
+let CW=22,RH=14,lo=40,hi=64;
+function range(){if(!st.notes.length){lo=40;hi=64;return}const ms=st.notes.map(n=>n.m);lo=Math.min(...ms)-3;hi=Math.max(...ms)+3;if(hi-lo<14)hi=lo+14}
+function draw(){
+ range();const W=totalSteps()*CW+40,H=(hi-lo+1)*RH;cv.width=W;cv.height=H;
+ g.fillStyle='#101116';g.fillRect(0,0,W,H);
+ for(let p=lo;p<=hi;p++){const y=(hi-p)*RH,bk=[1,3,6,8,10].includes(p%12);g.fillStyle=bk?'#14151b':'#181a21';g.fillRect(40,y,W,RH);if(p%12===9){g.fillStyle='#8d909b';g.font='10px system-ui';g.fillText(nn(p),4,y+RH-3)}}
+ for(let s=0;s<=totalSteps();s++){const x=40+s*CW,bar=s%stepsPerBar()===0,beat=s%per()===0;g.fillStyle=bar?'#555':beat?'#2d2f38':'#20222a';g.fillRect(x,0,bar?2:1,H)}
+ st.notes.forEach((n,i)=>{const x=40+n.s*CW,y=(hi-n.m)*RH;g.fillStyle=i===st.sel?'#ffd166':'#e5484d';g.fillRect(x+1,y+1,n.l*CW-2,RH-2);g.fillStyle='#fff';g.font='10px system-ui';if(n.l*CW>26)g.fillText(nn(n.m),x+4,y+RH-4)});
+ $('info').textContent=st.notes.length?`${st.notes.length} notes, ${nBars()} bars, ${bpm()} bpm`:'No notes yet';
+ out();
+}
+cv.addEventListener('click',e=>{
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(cv.width/r.width),y=(e.clientY-r.top)*(cv.height/r.height);
+ const s=Math.floor((x-40)/CW),m=hi-Math.floor(y/RH);if(s<0)return;
+ const hit=st.notes.findIndex(n=>s>=n.s&&s<n.s+n.l&&n.m===m);
+ if(hit>=0)st.sel=hit;
+ else if(s<totalSteps()){st.notes=st.notes.filter(n=>!(n.s<=s&&s<n.s+n.l));st.notes.push({m,s,l:1});st.notes.sort((a,b)=>a.s-b.s);st.sel=st.notes.findIndex(n=>n.s===s)}
+ draw();
+});
+const edit=f=>()=>{if(st.sel>=0)f(st.notes[st.sel]);draw()};
+$('up').onclick=edit(n=>n.m++);$('dn').onclick=edit(n=>n.m--);$('o_up').onclick=edit(n=>n.m+=12);$('o_dn').onclick=edit(n=>n.m-=12);
+$('del').onclick=()=>{if(st.sel>=0){st.notes.splice(st.sel,1);st.sel=-1}draw()};
+$('allUp').onclick=()=>{st.notes.forEach(n=>n.m+=12);draw()};$('allDn').onclick=()=>{st.notes.forEach(n=>n.m-=12);draw()};
+$('legato').onclick=()=>{ // stretch each note to the next note's start
+ st.notes.sort((a,b)=>a.s-b.s);st.notes.forEach((n,i)=>{const nx=st.notes[i+1];n.l=(nx?nx.s:totalSteps())-n.s});draw()};
+['bpm','bars','grid','scale','inst','align'].forEach(id=>$(id).addEventListener('change',()=>{if(st.raw.length&&id!=='bpm'||id==='bpm')rebuild()}));
+function rebuild(){build()}
+
+// ---------------- input ----------------
+async function analyseBuffer(x,sr,t0){
+ msg('Listening to it…');await new Promise(r=>setTimeout(r,30));
+ const tr=track(x,sr);st.raw=segment(tr);st.t0=t0;
+ if(!st.raw.length){msg('No clear pitch found. Hum closer to the mic, one note at a time, and avoid background noise.',true);st.notes=[];draw();return}
+ if(!$('align').checked&&false){}
+ build();msg(`Found ${st.raw.length} notes. Fix any wrong ones in the roll, then export.`);
+}
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{msg('Decoding…');const buf=await ctx().decodeAudioData(await f.arrayBuffer());
+  const ch=buf.numberOfChannels,x=new Float32Array(buf.length);for(let c=0;c<ch;c++){const d=buf.getChannelData(c);for(let i=0;i<x.length;i++)x[i]+=d[i]/ch}
+  st.audio=buf;$('playOrig').disabled=false;await analyseBuffer(x,buf.sampleRate,0)}
+ catch(err){msg('Could not read that file: '+(err.message||err)+'. Try an mp3 or wav.',true)}
+});
+let rs=null;
+function click(t,hi_){const a=ctx(),o=a.createOscillator(),gn=a.createGain();o.frequency.value=hi_?1600:1100;gn.gain.setValueAtTime(.25,t);gn.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+.06)}
+$('rec').onclick=async()=>{
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('This page has no mic access here. Record a voice memo and load it instead.',true);return}
+ let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ catch(e){msg('Mic blocked here ('+(e.name||'error')+'). Record a voice memo on your phone and load it instead, or open a saved copy of this page.',true);return}
+ const a=ctx();await a.resume();
+ const src=a.createMediaStreamSource(stream),sp=a.createScriptProcessor(4096,1,1),chunks=[];
+ const t0=a.currentTime+0.1,beat=60/bpm(),cin=$('cin').checked?4:0;
+ for(let i=0;i<cin+nBars()*4;i++)click(t0+i*beat,i%4===0);
+ sp.onaudioprocess=ev=>{const d=ev.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));let m=0;for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]));$('lvl').style.width=Math.min(100,m*200)+'%'};
+ src.connect(sp);sp.connect(a.destination);
+ const startTime=a.currentTime;
+ rs={stream,sp,src,chunks,startTime,t0,cin,beat};
+ $('rec').disabled=true;$('stopRec').disabled=false;msg((cin?'Count-in, then ':'')+'hum '+nBars()+' bars. Headphones help so the click stays out of the take.');
+ rs.timer=setTimeout(()=>$('stopRec').click(),((cin+nBars()*4)*beat+0.6)*1000);
+};
+$('stopRec').onclick=async()=>{
+ if(!rs)return;clearTimeout(rs.timer);const r=rs;rs=null;
+ r.sp.disconnect();r.src.disconnect();r.stream.getTracks().forEach(t=>t.stop());
+ $('rec').disabled=false;$('stopRec').disabled=true;$('lvl').style.width='0';
+ const n=r.chunks.reduce((s,c)=>s+c.length,0),x=new Float32Array(n);let o=0;for(const c of r.chunks){x.set(c,o);o+=c.length}
+ const sr=ctx().sampleRate,b=ctx().createBuffer(1,n,sr);b.copyToChannel(x,0);st.audio=b;$('playOrig').disabled=false;
+ await analyseBuffer(x,sr,(r.t0-r.startTime)+r.cin*r.beat);
+};
+
+// ---------------- playback ----------------
+function stopAll(){playing.forEach(n=>{try{n.stop()}catch(e){}});playing=[]}
+$('stopAll').onclick=stopAll;
+$('play').onclick=async()=>{
+ stopAll();const a=ctx();await a.resume();const t0=a.currentTime+0.1,ss=stepSec();
+ for(let i=0;i<nBars()*4;i++)click(t0+i*60/bpm(),i%4===0);
+ st.notes.forEach(n=>{const o=a.createOscillator(),f=a.createBiquadFilter(),gn=a.createGain();o.type='sawtooth';o.frequency.value=440*Math.pow(2,(n.m-69)/12);
+  f.type='lowpass';f.frequency.value=1800;const s=t0+n.s*ss,e=s+n.l*ss*0.95;gn.gain.setValueAtTime(0,s);gn.gain.linearRampToValueAtTime(.22,s+.005);gn.gain.setValueAtTime(.22,e-.01);gn.gain.linearRampToValueAtTime(0,e);
+  o.connect(f);f.connect(gn);gn.connect(a.destination);o.start(s);o.stop(e+.02);playing.push(o)});
+};
+$('playOrig').onclick=async()=>{if(!st.audio)return;stopAll();const a=ctx();await a.resume();const s=a.createBufferSource();s.buffer=st.audio;s.connect(a.destination);s.start();playing.push(s)};
+
+// ---------------- export ----------------
+const DUR={16:'1',12:'2d',8:'2',6:'4d',4:'4',3:'8d',2:'8',1:'16'}; // in 16th steps
+function toks(len16){const out=[];const order=[16,12,8,6,4,3,2,1];while(len16>0){const d=order.find(x=>x<=len16);out.push(d);len16-=d}return out}
+function riffText(){
+ const k=per()===4?1:2,spb=stepsPerBar()*k,lines=[];
+ const ns=[...st.notes].sort((a,b)=>a.s-b.s);
+ for(let b=0;b<nBars();b++){
+  const a=b*spb,z=a+spb,parts=[];let pos=a;
+  const emit=(name,from,to)=>{if(to<=from)return;for(const d of toks(to-from))parts.push(name+'/'+DUR[d])};
+  for(const n of ns){const s=n.s*k,e=Math.min(s+n.l*k,z);if(e<=a||s>=z)continue;const ss_=Math.max(s,a,pos);if(ss_>pos)emit('r',pos,ss_);emit(nn(n.m),ss_,e);pos=Math.max(pos,e)}
+  if(pos<z)emit('r',pos,z);lines.push(parts.join(' '));
+ }
+ return lines.join('\n');
+}
+function out(){$('txt').value=st.notes.length?`# tempo ${bpm()}  bars ${nBars()}  (/16 = sixteenth, d = dotted, r = rest)\n`+riffText():''}
+function vlq(n){const b=[n&127];n>>=7;while(n>0){b.unshift((n&127)|128);n>>=7}return b}
+function midiBytes(){
+ const TPQ=480,stepT=TPQ/per(),ev=[];
+ st.notes.forEach(n=>{ev.push([n.s*stepT,1,n.m]);ev.push([(n.s+n.l)*stepT-6,0,n.m])});
+ ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const tr=[0,0xFF,0x51,3,...[(60000000/bpm()>>16)&255,(60000000/bpm()>>8)&255,(60000000/bpm())&255].map(Math.round),0,0xFF,0x58,4,4,2,24,8];
+ let cur=0;ev.forEach(([t,on,m])=>{tr.push(...vlq(Math.round(t-cur)),on?0x90:0x80,m,on?100:0);cur=t});
+ tr.push(0,0xFF,0x2F,0);
+ const hdr=[0x4d,0x54,0x68,0x64,0,0,0,6,0,0,0,1,TPQ>>8,TPQ&255],len=tr.length,trk=[0x4d,0x54,0x72,0x6b,len>>24&255,len>>16&255,len>>8&255,len&255,...tr];
+ return new Uint8Array([...hdr,...trk]);
+}
+async function save(name,data,type){
+ try{const d=await claude.use('downloads');if(d){await d.save({filename:name,data:new Blob([data],{type})});msg('Saved '+name);return}}catch(e){}
+ try{const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Downloading '+name+'. If nothing happens, use Copy riff text instead.')}catch(e){msg('Save is blocked here. Use Copy riff text instead.',true)}
+}
+$('mid').onclick=()=>save('hum-riff.mid',midiBytes(),'audio/midi');
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);msg(ok)}catch(e){$('txt').select();msg('Copy was blocked. The text is selected, so use your phone or keyboard copy.',true)}}
+$('copyTxt').onclick=()=>{$('txt').value=$('txt').value;copy($('txt').value,'Riff text copied.')};
+$('copyJson').onclick=()=>copy(JSON.stringify({bpm:bpm(),bars:nBars(),stepsPerBeat:per(),notes:st.notes}),'JSON copied.');
+window.addEventListener('error',e=>{try{msg('Something broke: '+(e.message||'unknown error'),true)}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{msg('Something broke: '+((e.reason&&e.reason.message)||e.reason),true)}catch(_){}});
+if(!window.isSecureContext)msg('This page is not on https, so the mic is blocked. Open it from the github.io link.',true);
+draw();
+</script>
+</body>
+</html>
