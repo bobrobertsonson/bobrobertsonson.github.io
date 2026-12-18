@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-17",
  "places": [
   {
    "name": "Clinton Hill Library",
    "area": "Clinton Hill",
    "cost": "Free",
    "ages": "Storytime 0-5, other kids' programs",
-   "when": "Storytime Thu 11am; check calendar for Kids Create and Toy Time",
+   "when": "Kids Create! First 5 Years Wed Dec 23 and 30, 11am; Toy Time Fri Dec 18, 3pm; Kids Chess Tue 3:30pm. Closed Sun.",
    "address": "380 Washington Ave",
-   "note": "Storytime is aimed at birth to 5, so 5-year-olds are at the top of the range.",
+   "note": "No Thursday storytime listed through Jan 5, so check the calendar before going. Kids Create is aimed at birth to 5.",
    "link": "https://bklynlibrary.org/locations/clinton-hill",
    "status": "ok",
    "tags": [
@@ -16,37 +16,48 @@
     "near",
     "bk"
    ],
-   "hours": null,
-   "event": {
-    "wd": 4,
-    "t": [
-     11,
-     11.5
+   "hours": {
+    "1": [
+     10,
+     18
     ],
-    "label": "Storytime"
+    "2": [
+     13,
+     20
+    ],
+    "3": [
+     10,
+     18
+    ],
+    "4": [
+     10,
+     20
+    ],
+    "5": [
+     10,
+     18
+    ],
+    "6": [
+     10,
+     17
+    ]
+   },
+   "event": {
+    "2026-12-18": [
+     15,
+     16
+    ],
+    "2026-12-23": [
+     11,
+     12
+    ],
+    "2026-12-30": [
+     11,
+     12
+    ]
    },
    "lat": 40.68738,
    "lng": -73.96605
-  },
-  {
-   "name": "Greenlight Bookstore story time",
-   "area": "Fort Greene",
-   "cost": "Free",
-   "ages": "Young kids",
-   "when": "Saturday mornings in past years; none on the calendar now",
-   "address": "686 Fulton St",
-   "note": "Authors read new picture books, with an activity. No story times on the store calendar for Dec 2026. Unconfirmed since 2026-12-03.",
-   "link": "https://www.greenlightbookstore.com/events/calendar",
-   "status": "call",
-   "tags": [
-    "free",
-    "near",
-    "bk"
-   ],
-   "hours": null,
-   "event": null,
-   "lat": 40.68624,
-   "lng": -73.97463
   },
   {
    "name": "DeKalb Market Hall kids events",
@@ -133,7 +144,7 @@
    "ages": "6 months-10",
    "when": "Wed-Sun 10am-5pm",
    "address": "145 Brooklyn Ave",
-   "note": "Reserve the free Thursday tickets ahead. Closes 3pm Dec 10, Dec 24 and Dec 31; closed Dec 25 and Jan 1. Cafe is limited, bring food.",
+   "note": "Reserve the free Thursday tickets ahead. Closes 3pm Dec 24 and Dec 31; closed Dec 25 and Jan 1. Last entry 4:45pm. Cafe is limited, bring food.",
    "link": "https://www.brooklynkids.org/visit/",
    "status": "ok",
    "tags": [
@@ -174,7 +185,7 @@
    "ages": "All ages",
    "when": "Tue-Sun 10am-3:30pm (winter, through Jan 15)",
    "address": "990 Washington Ave",
-   "note": "Warm conservatory for cold days. Last entry 3pm. Closed Dec 25 and Jan 1. Family drop-in days during Feb break.",
+   "note": "Warm conservatory for cold days. Last entry 3pm. Closed Dec 25 and Jan 1. Lightscape (ticketed, evenings) runs through Jan 3.",
    "link": "https://bbg.org/visit/hours",
    "status": "ok",
    "tags": [
@@ -239,7 +250,7 @@
    "when": "Thu-Fri 3-5pm, Sat-Sun 1-5pm",
    "address": "99 Plymouth St",
    "note": "Aquarium of East River critters, crafts, reading corner. Closed major holidays.",
-   "link": "https://brooklynbridgepark.org/?p=54776",
+   "link": "https://brooklynbridgepark.org/series/open-hours/",
    "status": "ok",
    "tags": [
     "free",
@@ -290,12 +301,12 @@
   {
    "name": "JPlay! at the Senesh School",
    "area": "Carroll Gardens",
-   "cost": "Register (price not confirmed)",
+   "cost": "$15 per child per date; register by 9am that day",
    "ages": "0-5",
-   "when": "Sun Dec 13 and Dec 20, 10am-12pm",
+   "when": "Sun Dec 20, 10am-12pm; winter season runs Sundays Jan 10 to Mar 7",
    "address": "The Senesh School, 342 Smith St",
-   "note": "Play, snacks and coffee for families. Dec 13 is Sensory Light Play, Dec 20 is Little Chefs. No 2027 dates yet.",
-   "link": "https://www.hannahsenesh.org/event/jplay",
+   "note": "Play, snacks and coffee for families. Dec 20 is Little Chefs with JCC Brooklyn. Drop-ins welcome from 10am. Exact winter dates not checked yet.",
+   "link": "https://events.humanitix.com/jplay-fall-season-2026",
    "status": "ok",
    "tags": [
     "play",
@@ -303,10 +314,6 @@
    ],
    "hours": null,
    "event": {
-    "2026-12-13": [
-     10,
-     12
-    ],
     "2026-12-20": [
      10,
      12
@@ -460,25 +467,6 @@
    "lng": -74.00582
   },
   {
-   "name": "The Ability Center NYC",
-   "area": "Marine Park",
-   "cost": "$15 per 90 min",
-   "ages": "Young kids",
-   "when": "Sun-Fri (usually closed Sat and Mon)",
-   "address": "3514 Avenue S",
-   "note": "No listing newer than April 2026. Call 718-336-3832. Unconfirmed since 2026-12-03.",
-   "link": "https://mommypoppins.com/new-york-city-kids/play-gyms-sports-centers/inexpensive-drop-in-play-spaces-for-kids-around-nyc",
-   "status": "call",
-   "tags": [
-    "play",
-    "bk"
-   ],
-   "hours": null,
-   "event": null,
-   "lat": 40.60936,
-   "lng": -73.9315
-  },
-  {
    "name": "Threes Brewing",
    "area": "Gowanus",
    "cost": "Pay as you go",
@@ -624,10 +612,10 @@
    "name": "Children's Museum of Manhattan",
    "area": "Upper West Side, Manhattan",
    "cost": "$17 online, $18 at door; under 1 free",
-   "ages": "Up to about 10",
+   "ages": "Designed for 0-6",
    "when": "Tue-Sun 10am-5pm",
    "address": "212 W 83rd St",
-   "note": "Timed-entry tickets.",
+   "note": "Timed-entry tickets. Closes 4pm Dec 24 and Dec 31; closed Dec 25 and Jan 1. No food inside.",
    "link": "https://cmom.org/directions",
    "status": "ok",
    "tags": [
@@ -669,7 +657,7 @@
    "area": "Chelsea, Manhattan",
    "cost": "$20 per session",
    "ages": "0-5",
-   "when": "Check schedule",
+   "when": "90-min sessions most days; see the weekly drop-in schedule",
    "address": "Chelsea Piers Field House, 23rd St and Hudson River",
    "note": "90-minute sessions. Ages 0-5, so a 5-year-old is at the top of the range.",
    "link": "https://www.chelseapiers.com/all-chelsea/drop-ins",
@@ -810,25 +798,6 @@
    "lng": -73.83875
   },
   {
-   "name": "Kids 'N Shape (Staten Island)",
-   "area": "Tottenville, Staten Island",
-   "cost": "$15 per 2 hours; reserve",
-   "ages": "18 months-10",
-   "when": "Daily per online calendar",
-   "address": "153 Main St",
-   "note": "Same owner as the Queens location. 718-227-8300. Unconfirmed since 2026-12-03.",
-   "link": "https://www.kidsnshape.com/about/",
-   "status": "call",
-   "tags": [
-    "play",
-    "out"
-   ],
-   "hours": null,
-   "event": null,
-   "lat": 40.51125,
-   "lng": -74.24855
-  },
-  {
    "name": "Bronx Children's Museum",
    "area": "South Bronx",
    "cost": "$8 kids, $14 adults; under 1 free",
@@ -911,7 +880,7 @@
   {
    "name": "New York Transit Museum",
    "area": "Downtown Brooklyn",
-   "cost": "$10 kids 2-17, $15 adults",
+   "cost": "$5 kids 2-17, $10 adults",
    "ages": "All ages",
    "when": "Wed-Sun 10am-4pm",
    "address": "99 Schermerhorn St",
@@ -952,44 +921,44 @@
   {
    "name": "LeFrak Center ice skating",
    "area": "Prospect Park",
-   "cost": "$5 Mondays, $10 Tue-Fri day, $15 evenings and weekends; skates $10",
+   "cost": "$5 Mondays (not Dec 28 or Jan 18), $10 Tue-Fri day, $15 evenings, weekends and Dec 24-Jan 1; skates $10",
    "ages": "All ages",
-   "when": "Daily public skate 12-4:45pm, plus Fri and Sat evenings",
+   "when": "Open-air rink daily 9am-6pm, plus Fri-Sat 7-10pm; covered rink afternoons",
    "address": "171 East Dr, Prospect Park (Lakeside)",
-   "note": "Covered rink. Someone 14+ has to buy admission and rentals. Holiday prices Dec 24-Jan 1. Cash is cheaper than card.",
-   "link": "https://lakeside.prospectpark.org/?p=376",
+   "note": "Covered rink Mon-Thu 12-4:45pm, Fri 12-5:15pm and 6:30-8:50pm, Sat-Sun 12-4:45pm plus Sat 8-9:50pm. Open-air rink depends on weather. Someone 14+ has to buy admission and rentals. Cash is a little cheaper.",
+   "link": "https://lakeside.prospectpark.org/activity/public-ice-skate/",
    "status": "ok",
    "tags": [
     "bk"
    ],
    "hours": {
     "0": [
-     12,
-     16.75
+     9,
+     18
     ],
     "1": [
-     12,
-     16.75
+     9,
+     18
     ],
     "2": [
-     12,
-     16.75
+     9,
+     18
     ],
     "3": [
-     12,
-     16.75
+     9,
+     18
     ],
     "4": [
-     12,
-     16.75
+     9,
+     18
     ],
     "5": [
-     12,
-     16.75
+     9,
+     22
     ],
     "6": [
-     12,
-     16.75
+     9,
+     22
     ]
    },
    "event": null,
@@ -998,37 +967,25 @@
    ],
    "lat": 40.6595,
    "lng": -73.9632
-  },
-  {
-   "name": "Fort Greene Park Tree Lighting",
-   "area": "Fort Greene",
-   "cost": "Free",
-   "ages": "All ages",
-   "when": "Sat Dec 5, 4-5pm (rain date Sun Dec 6)",
-   "address": "Myrtle Ave and St. Edwards St entrance",
-   "note": "12th annual lighting in the park.",
-   "link": "https://www.fortgreenepark.org/calendar/annual-tree-lighting-2026",
-   "status": "ok",
-   "tags": [
-    "free",
-    "near",
-    "bk"
-   ],
-   "hours": null,
-   "event": {
-    "2026-12-05": [
-     16,
-     17
-    ]
-   },
-   "seasons": [
-    "winter"
-   ],
-   "lat": 40.693,
-   "lng": -73.9772
   }
  ],
  "removed": [
+  {
+   "name": "Fort Greene Park Tree Lighting",
+   "why": "Held Dec 5, 2026; usually returns early December."
+  },
+  {
+   "name": "Kids 'N Shape (Staten Island)",
+   "why": "No current confirmation for two checks in a row."
+  },
+  {
+   "name": "The Ability Center NYC",
+   "why": "Listed as closed; no current confirmation for two checks."
+  },
+  {
+   "name": "Greenlight Bookstore story time",
+   "why": "No kids story times on the calendar for two checks in a row."
+  },
   {
    "name": "Brooklyn Brewery Tasting Room",
    "why": "Williamsburg tasting room closed Aug 2026; the new 1 Wythe Ave flagship hasn't opened yet."
