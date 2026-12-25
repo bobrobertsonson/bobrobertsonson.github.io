@@ -6,7 +6,7 @@
    "area": "Clinton Hill",
    "cost": "Free",
    "ages": "Storytime 0-5, other kids' programs",
-   "when": "Kids Create! First 5 Years Wed Dec 23 and 30, 11am; Toy Time Fri Dec 18, 3pm; Kids Chess Tue 3:30pm. Closed Sun.",
+   "when": "Kids Create! First 5 Years Wed Dec 30, 11am; Kids Chess Tue 3:30pm. Closed Sun.",
    "address": "380 Washington Ave",
    "note": "No Thursday storytime listed through Jan 5, so check the calendar before going. Kids Create is aimed at birth to 5.",
    "link": "https://bklynlibrary.org/locations/clinton-hill",
@@ -43,14 +43,6 @@
     ]
    },
    "event": {
-    "2026-12-18": [
-     15,
-     16
-    ],
-    "2026-12-23": [
-     11,
-     12
-    ],
     "2026-12-30": [
      11,
      12
@@ -303,9 +295,9 @@
    "area": "Carroll Gardens",
    "cost": "$15 per child per date; register by 9am that day",
    "ages": "0-5",
-   "when": "Sun Dec 20, 10am-12pm; winter season runs Sundays Jan 10 to Mar 7",
+   "when": "Winter season Sundays Jan 10 to Mar 7, 10am-12pm",
    "address": "The Senesh School, 342 Smith St",
-   "note": "Play, snacks and coffee for families. Dec 20 is Little Chefs with JCC Brooklyn. Drop-ins welcome from 10am. Exact winter dates not checked yet.",
+   "note": "Play, snacks and coffee for families. Drop-ins welcome from 10am. Exact winter dates and price not re-checked yet, so confirm before going.",
    "link": "https://events.humanitix.com/jplay-fall-season-2026",
    "status": "ok",
    "tags": [
@@ -313,12 +305,7 @@
     "bk"
    ],
    "hours": null,
-   "event": {
-    "2026-12-20": [
-     10,
-     12
-    ]
-   },
+   "event": null,
    "lat": 40.67963,
    "lng": -73.99559
   },
@@ -844,7 +831,7 @@
    "ages": "Young kids",
    "when": "Wed-Sun 10am-5pm",
    "address": "1000 Richmond Terrace",
-   "note": "Opens at 2pm on Sat Dec 12. Bank of America Museums on Us free days apply.",
+   "note": "Bank of America Museums on Us free days apply.",
    "link": "https://www.sichildrensmuseum.org/visit/",
    "status": "ok",
    "tags": [
