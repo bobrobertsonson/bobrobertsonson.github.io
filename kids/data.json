@@ -189,12 +189,12 @@
   {
    "name": "Brooklyn Botanic Garden",
    "area": "Prospect Heights",
-   "cost": "Pay what you wish daily through Jan 15, then Tue-Fri through Feb; under 12 free",
+   "cost": "Pay what you wish through Jan 15, then Tue-Fri through Feb; adults $22 otherwise; under 12 free",
    "ages": "All ages",
-   "when": "Tue-Sun 10am-3:30pm (winter, through Jan 15)",
+   "when": "Tue-Sun 10am-3:30pm through Jan 15; 10am-4:30pm Jan 16-Feb 28 (also open Mon Jan 18 and Feb 15)",
    "address": "990 Washington Ave",
-   "note": "Warm conservatory for cold days. Last entry 3pm. Closed Dec 25 and Jan 1. Lightscape (ticketed, evenings) runs through Jan 3.",
-   "link": "https://bbg.org/visit/hours",
+   "note": "Warm conservatory for cold days. Last entry 30 min before closing. Lightscape (ticketed, evenings) runs through Jan 3. February Break Discovery Days, drop-in, Feb 15, 17 and 19, 10:30am-12:30pm.",
+   "link": "https://www.bbg.org/visit/winter",
    "status": "ok",
    "tags": [
     "free",
@@ -226,7 +226,20 @@
      15.5
     ]
    },
-   "event": null,
+   "event": {
+    "2027-02-15": [
+     10.5,
+     12.5
+    ],
+    "2027-02-17": [
+     10.5,
+     12.5
+    ],
+    "2027-02-19": [
+     10.5,
+     12.5
+    ]
+   },
    "lat": 40.66941,
    "lng": -73.9629
   },
