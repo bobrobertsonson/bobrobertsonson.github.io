@@ -6,9 +6,9 @@
    "area": "Clinton Hill",
    "cost": "Free",
    "ages": "Storytime 0-5, other kids' programs",
-   "when": "Kids Create! First 5 Years Wed Dec 30, 11am; Kids Chess Tue 3:30pm. Closed Sun.",
+   "when": "Kids Create! First 5 Years Wed Jan 6 and 13, 11am; Storytime Thu Jan 7, 11am; Toy Time Fri Jan 8, 3pm; Moozika! Mon Jan 11, 10:30am; Kids Chess Tue 3:30pm. Closed Sun.",
    "address": "380 Washington Ave",
-   "note": "No Thursday storytime listed through Jan 5, so check the calendar before going. Kids Create is aimed at birth to 5.",
+   "note": "Closed Dec 31 and Jan 1. Calendar only shows through Jan 13, so check it before going later in January. Kids Create is aimed at birth to 5.",
    "link": "https://bklynlibrary.org/locations/clinton-hill",
    "status": "ok",
    "tags": [
@@ -43,7 +43,23 @@
     ]
    },
    "event": {
-    "2026-12-30": [
+    "2027-01-06": [
+     11,
+     12
+    ],
+    "2027-01-07": [
+     11,
+     12
+    ],
+    "2027-01-08": [
+     15,
+     16
+    ],
+    "2027-01-11": [
+     10.5,
+     11.5
+    ],
+    "2027-01-13": [
      11,
      12
     ]
